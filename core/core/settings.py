@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'properties.apps.PropertiesConfig', 
     'customers.apps.CustomersConfig',
     'visits.apps.VisitsConfig',
+    'cooperation.apps.CooperationConfig',
 ]
 
 MIDDLEWARE = [
