@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'properties.apps.PropertiesConfig', 
     'customers.apps.CustomersConfig',
+    'visits.apps.VisitsConfig',
 ]
 
 MIDDLEWARE = [
