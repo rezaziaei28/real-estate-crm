@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
 from accounts.models import Profile
 
 User = get_user_model()
@@ -33,4 +35,16 @@ class RegisterSerializer(serializers.ModelSerializer):
             profile.save()
 
             return user
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+      @classmethod
+      def get_token(cls, user):
+            token = super().get_token(user)
+            
+            # Add custom claims
+            token['phone_number'] = user.phone_number
+            token['first_name'] = user.profile.first_name
+            token['role'] = user.profile.role
+            
+            return token
 
