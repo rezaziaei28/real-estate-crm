@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+import random
 
 # Create your models here.
 
@@ -58,3 +59,18 @@ class Profile(models.Model):
 def create_user_profile(sender, instance, created, **kwargs):
       if created:
             Profile.objects.create(user=instance)
+
+class OTP(models.Model):
+      phone_number = models.CharField(max_length=11)
+      code = models.CharField(max_length=6)
+      created_at = models.DateTimeField(auto_now_add=True)
+      is_used = models.BooleanField(default=False)
+
+      def __str__(self):
+            return f"{self.phone_number} - {self.code}"
+
+      @classmethod
+      def generate_code(cls, phone_number):
+            code = str(random.randint(100000, 999999))
+            cls.objects.filter(phone_number=phone_number, is_used=False).delete()
+            return cls.objects.create(phone_number=phone_number, code=code)
