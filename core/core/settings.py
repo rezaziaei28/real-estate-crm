@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    # DRF(Django Rest Framework)
+    'rest_framework',
+
     # my app
     'accounts.apps.AccountsConfig',
     'properties.apps.PropertiesConfig', 
