@@ -1,6 +1,8 @@
 from rest_framework import generics, permissions
 from rest_framework.response import Response
-from .serializers import RegisterSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView
+
+from .serializers import RegisterSerializer, CustomTokenObtainPairSerializer
 
 
 class RegisterAPIView(generics.CreateAPIView):
@@ -16,4 +18,6 @@ class RegisterAPIView(generics.CreateAPIView):
                   "phone_number": user.phone_number
             }, status=201)
 
+class LoginView(TokenObtainPairView):
+      serializer_class = CustomTokenObtainPairSerializer
     
