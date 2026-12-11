@@ -49,6 +49,9 @@ urlpatterns = [
 
     # visits api
     path('api/v1/visits/', include('visits.api.v1.urls')),
+
+    # cooperation api
+    path('api/v1/cooperation/', include('cooperation.api.v1.urls')),
     
     # Swagger
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
