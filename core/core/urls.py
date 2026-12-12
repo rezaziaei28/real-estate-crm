@@ -38,8 +38,13 @@ schema_view = get_schema_view(
 urlpatterns = [
     path('admin/', admin.site.urls),
     
-    # account api
-    path('accounts/', include('accounts.urls')),
+    
+    # Web pages (HTML views)
+    path('', include('properties.urls')),  # Home page (Properties Index)
+    path('customers/', include('customers.urls')),
+    path('visits/', include('visits.urls')),
+    path('cooperation/', include('cooperation.urls')),
+    path('reports/', include('reports.urls')),
     
     # properties api
     path('api/v1/properties/', include('properties.api.v1.urls')),
