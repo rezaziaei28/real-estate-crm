@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MalekFlow{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body data-page="{% block page_name %}dashboard{% endblock %}">
+    <div class="app-shell">
+        
+        {% block sidebar %}
+        <!-- Sidebar will be here -->
+        {% endblock %}
+
+        <main class="main-content">
+            {% block content %}
+            <!-- Main content goes here -->
+            {% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

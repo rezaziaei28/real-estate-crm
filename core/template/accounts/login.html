@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ورود | MalekFlow{% endblock %}
+{% block page_name %}auth{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <div class="brand-mark">M</div>
+            <h1>MalekFlow</h1>
+        </div>
+        
+        <h2 id="authTitle">ورود به حساب کاربری</h2>
+        <p id="authSubtitle">شماره موبایلت رو وارد کن تا کد ورود برات ارسال بشه.</p>
+
+        <form id="loginForm" class="auth-form">
+            <div id="phoneStep" class="form-group">
+                <label>شماره موبایل</label>
+                <input type="tel" id="phone" maxlength="11" placeholder="09123456789" required dir="ltr">
+            </div>
+
+            <div id="otpStep" class="form-group hidden">
+                <label>کد تایید پیامک شده</label>
+                <div class="otp-row" dir="ltr">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                    <input type="text" maxlength="1" inputmode="numeric">
+                </div>
+            </div>
+
+            <div id="authError" class="error-text"></div>
+
+            <button type="submit" id="authSubmit" class="btn-auth">دریافت کد ورود</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/login.js' %}"></script>
+{% endblock %}
