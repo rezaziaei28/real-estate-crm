@@ -9,6 +9,6 @@ urlpatterns = [
       path('login/', LoginView.as_view(), name='login_page'),
 
       # API v1
-      path('api/v1/', include('api.v1.urls')),
+      path('api/v1/', include('accounts.api.v1.urls')),
 
 ]
