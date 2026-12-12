@@ -8,6 +8,7 @@ urlpatterns = [
       # HTML views
       path('login/', LoginView.as_view(), name='login_page'),
 
+      path('settings/', SettingsView.as_view(), name='settings'),
       # API v1
       path('api/v1/', include('accounts.api.v1.urls')),
 
