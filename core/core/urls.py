@@ -39,8 +39,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     
     # account api
-    path('api/v1/accounts/', include('accounts.api.v1.urls')),
-
+    path('accounts/', include('accounts.urls')),
+    
     # properties api
     path('api/v1/properties/', include('properties.api.v1.urls')),
 
