@@ -1,50 +1,63 @@
-{% extends 'base.html' %}
 {% load static %}
-
-{% block title %}ورود | MalekFlow{% endblock %}
-{% block page_name %}auth{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/login.css' %}">
-{% endblock %}
-
-{% block content %}
-<div class="auth-wrapper">
-    <div class="auth-card">
-        <div class="auth-brand">
-            <div class="brand-mark">M</div>
-            <h1>MalekFlow</h1>
-        </div>
-        
-        <h2 id="authTitle">ورود به حساب کاربری</h2>
-        <p id="authSubtitle">شماره موبایلت رو وارد کن تا کد ورود برات ارسال بشه.</p>
-
-        <form id="loginForm" class="auth-form">
-            <div id="phoneStep" class="form-group">
-                <label>شماره موبایل</label>
-                <input type="tel" id="phone" maxlength="11" placeholder="09123456789" required dir="ltr">
-            </div>
-
-            <div id="otpStep" class="form-group hidden">
-                <label>کد تایید پیامک شده</label>
-                <div class="otp-row" dir="ltr">
-                    <input type="text" maxlength="1" inputmode="numeric">
-                    <input type="text" maxlength="1" inputmode="numeric">
-                    <input type="text" maxlength="1" inputmode="numeric">
-                    <input type="text" maxlength="1" inputmode="numeric">
-                    <input type="text" maxlength="1" inputmode="numeric">
-                    <input type="text" maxlength="1" inputmode="numeric">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | MalekFlow</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body class="auth-body">
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            
+            <!-- Header -->
+            <div class="auth-header">
+                <div class="auth-brand">
+                    <div class="brand-mark">M</div>
+                    <h1>MalekFlow</h1>
                 </div>
+                <h2 id="authTitle">ورود به حساب کاربری</h2>
+                <p id="authSubtitle">شماره موبایلت رو وارد کن تا کد ورود برات ارسال بشه.</p>
             </div>
 
-            <div id="authError" class="error-text"></div>
+            <!-- Form -->
+            <form id="loginForm" class="auth-form-area">
+                
+                <div class="form-group" id="phoneStep">
+                    <label>شماره موبایل</label>
+                    <div class="phone-input">
+                        <span class="prefix">+98</span>
+                        <input type="tel" id="phone" maxlength="11" placeholder="912 345 6789" required>
+                    </div>
+                </div>
 
-            <button type="submit" id="authSubmit" class="btn-auth">دریافت کد ورود</button>
-        </form>
-    </div>
-</div>
-{% endblock %}
+                <div class="form-group hidden" id="otpStep">
+                    <label style="text-align: center;">کد تایید پیامک شده</label>
+                    <div class="otp-row" dir="ltr">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                        <input type="text" maxlength="1" inputmode="numeric">
+                    </div>
+                </div>
 
-{% block extra_js %}
-<script src="{% static 'js/login.js' %}"></script>
-{% endblock %}
+                <div id="authError" class="error-text"></div>
+
+                <button type="submit" id="authSubmit" class="btn-auth">دریافت کد ورود</button>
+            </form>
+
+            <!-- Footer -->
+            <div class="auth-footer">
+                حساب کاربری ندارید؟ <a href="#">ثبت‌نام کنید</a>
+            </div>
+
+        </div>
+    </main>
+    
+    <script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>
