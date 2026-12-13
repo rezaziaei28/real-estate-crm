@@ -1,6 +1,6 @@
 from django.urls import path, include
 
-from .views import LoginView
+from .views import LoginView, SettingsView
 
 app_name = 'accounts'
 
