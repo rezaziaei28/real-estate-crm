@@ -47,13 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (res.ok) {
-                    isOtpStep = true;
-                    phoneStep.classList.add('hidden');
-                    otpStep.classList.remove('hidden');
-                    title.textContent = 'Verification Code';
-                    subtitle.textContent = 'Enter the 6-digit code sent to your phone.';
-                    submitBtn.textContent = 'Verify & Login';
-                    otpInputs[0].focus();
+                    window.location.href = '/'; // Redirect فخ index.html
                 } else {
                     errorText.textContent = 'Failed to send code';
                 }

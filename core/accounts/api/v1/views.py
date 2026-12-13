@@ -33,7 +33,6 @@ class RequestOTPView(APIView):
             serializer.save()
             return Response({"message": "OTP sent successfully"}, status=200)
 
-
 class VerifyOTPView(APIView):
       permission_classes = [AllowAny]
 
@@ -44,10 +43,29 @@ class VerifyOTPView(APIView):
 
             # Generate JWT tokens
             refresh = RefreshToken.for_user(user)
-            
-            return Response({
-                  "access": str(refresh.access_token),
-                  "refresh": str(refresh),
+            access_token = str(refresh.access_token)
+
+            # Create response
+            response = Response({
+                  "message": "Login successful",
                   "is_new_user": created
             }, status=200)
-      
+
+            # Set tokens in HttpOnly cookies
+            response.set_cookie(
+                  key='access_token',
+                  value=access_token,
+                  httponly=True,
+                  # Set to True in production (HTTPS)
+                  secure=False, 
+                  samesite='Lax'
+            )
+            response.set_cookie(
+                  key='refresh_token',
+                  value=str(refresh),
+                  httponly=True,
+                  secure=False,
+                  samesite='Lax'
+            )
+
+            return response
