@@ -41,7 +41,7 @@ urlpatterns = [
     
     # Web pages (HTML views)
     path('', include('properties.urls')),  # Home page (Properties Index)
-    path('accounts/', include('accounts.urls')),
+    path('accounts/', include('accounts.urls', namespace='accounts')),
     path('customers/', include('customers.urls')),
     path('visits/', include('visits.urls')),
     path('cooperation/', include('cooperation.urls')),

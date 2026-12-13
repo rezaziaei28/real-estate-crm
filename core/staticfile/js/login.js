@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.textContent = 'Sending...';
 
             try {
-                const res = await fetch('/api/v1/accounts/otp/request/', {
+                const res = await fetch('/accounts/api/v1/otp/request/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ phone_number: currentPhone })
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.textContent = 'Verifying...';
 
             try {
-                const res = await fetch('/api/v1/accounts/otp/verify/', {
+                const res = await fetch('/accounts/api/v1/otp/verify/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ phone_number: currentPhone, code: code })
