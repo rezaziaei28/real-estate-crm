@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داشبورد | MalekFlow</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-page="dashboard">
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-text">
+                    <h1>MalekFlow</h1>
+                    <p>مدیریت املاک</p>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">×</button>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">فضای کاری</div>
+                <a href="index.html" class="nav-link active"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
+                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
+                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
+                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
+                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
+                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
+                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
+                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                    <h1 class="page-title">داشبورد</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
+                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Welcome Banner (New Design) -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <h2>روز بخیر، مهدی 👋</h2>
+                    <p>خلاصه‌ای از فعالیت‌های امروز دفترت رو اینجا ببین.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>فایل‌های فعال</h3>
+                        <div class="stat-value">۱۲۴</div>
+                    </div>
+                    <div class="stat-icon">▤</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>مشتریان در جریان</h3>
+                        <div class="stat-value">۸۶</div>
+                    </div>
+                    <div class="stat-icon">♧</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>بازدیدهای این ماه</h3>
+                        <div class="stat-value">۳۲</div>
+                    </div>
+                    <div class="stat-icon">▦</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <h3>معاملات نهایی</h3>
+                        <div class="stat-value">۹</div>
+                    </div>
+                    <div class="stat-icon">◈</div>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>عملکرد دفتر</h2>
+                    <select class="custom-select">
+                        <option>۶ ماه اخیر</option>
+                        <option>۱ سال اخیر</option>
+                    </select>
+                </div>
+                <div class="chart-wrapper">
+                    <div class="chart-bars">
+                        <!-- Aban (Active) on Right -->
+                        <div class="bar-item active">
+                            <div class="bar" style="height: 90%;"></div>
+                            <span>آبان</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height: 55%;"></div>
+                            <span>مهر</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height: 75%;"></div>
+                            <span>شهریور</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height: 45%;"></div>
+                            <span>مرداد</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height: 60%;"></div>
+                            <span>تیر</span>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar" style="height: 40%;"></div>
+                            <span>خرداد</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Grid -->
+            <div class="bottom-grid">
+                <div class="panel" style="margin-bottom: 0;">
+                    <div class="panel-header">
+                        <h2>بازدیدهای پیش رو</h2>
+                        <a href="#" class="panel-link">همه بازدیدها ←</a>
+                    </div>
+                    <div class="list-stack">
+                        <div class="list-item">
+                            <div class="date-box">۲۹</div>
+                            <div class="item-info">
+                                <div class="item-title">بازدید آپارتمان ۱۲۵ متری</div>
+                                <div class="item-sub">۱۱:۳۰ · سعادت‌آباد</div>
+                            </div>
+                            <span class="status-badge today">امروز</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="date-box">۲۹</div>
+                            <div class="item-info">
+                                <div class="item-title">بازدید ویلای کردان</div>
+                                <div class="item-sub">۱۵:۰۰ · کردان</div>
+                            </div>
+                            <span class="status-badge today">امروز</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="date-box muted">۳۰</div>
+                            <div class="item-info">
+                                <div class="item-title">بازدید واحد تجاری</div>
+                                <div class="item-sub">۱۰:۰۰ · جردن</div>
+                            </div>
+                            <span class="status-badge next">فردا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" style="margin-bottom: 0;">
+                    <div class="panel-header">
+                        <h2>فایل‌های تازه</h2>
+                        <a href="#" class="panel-link">مشاهده همه ←</a>
+                    </div>
+                    <div class="list-stack">
+                        <div class="list-item">
+                            <div class="thumb-box"></div>
+                            <div class="item-info">
+                                <div class="item-title">آپارتمان مدرن نیاوران</div>
+                                <div class="item-sub">۱۲۵ متر · ۳ خواب</div>
+                            </div>
+                            <div class="item-price">۱۲.۸ میلیارد</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="thumb-box"></div>
+                            <div class="item-info">
+                                <div class="item-title">ویلای دوبلکس کردان</div>
+                                <div class="item-sub">۳۲۰ متر · ۴ خواب</div>
+                            </div>
+                            <div class="item-price">۱۸.۵ میلیارد</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="thumb-box"></div>
+                            <div class="item-info">
+                                <div class="item-title">واحد خوش‌نقشه ونک</div>
+                                <div class="item-sub">۹۰ متر · ۲ خواب</div>
+                            </div>
+                            <div class="item-price">۴۵ میلیون/ماه</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

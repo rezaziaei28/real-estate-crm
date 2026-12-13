@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشتریان | MalekFlow</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/customers.css">
+</head>
+<body data-page="customers">
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-text">
+                    <h1>MalekFlow</h1>
+                    <p>مدیریت املاک</p>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">×</button>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">فضای کاری</div>
+                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
+                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
+                <a href="customers.html" class="nav-link active"><span class="nav-icon">♧</span><span>مشتریان</span></a>
+                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
+                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
+                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
+                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
+                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                    <h1 class="page-title">مشتریان</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
+                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="page-header-row">
+                <p>ارتباطات، درخواست‌ها و پیگیری مشتریان دفتر.</p>
+                <a href="#" class="btn-add-customer">＋ افزودن مشتری</a>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-search">
+                    <span>⌕</span>
+                    <input type="text" placeholder="جستجوی نام یا شماره موبایل...">
+                </div>
+                <select class="custom-select">
+                    <option>همه مشتریان</option>
+                    <option>خریدار</option>
+                    <option>فروشنده</option>
+                    <option>مستأجر</option>
+                </select>
+                <select class="custom-select">
+                    <option>همه وضعیت‌ها</option>
+                    <option>نیازمند پیگیری</option>
+                    <option>فعال</option>
+                    <option>در انتظار</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>مشتری</th>
+                            <th>نوع درخواست</th>
+                            <th>بودجه</th>
+                            <th>منطقه مورد نظر</th>
+                            <th>آخرین پیگیری</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="مشتری">
+                                <div class="customer-name">
+                                    <div class="customer-avatar">ن</div>
+                                    <span>نگار احمدی</span>
+                                </div>
+                            </td>
+                            <td data-label="نوع درخواست">خریدار</td>
+                            <td data-label="بودجه">۸ تا ۱۲ میلیارد</td>
+                            <td data-label="منطقه مورد نظر">نیاوران، فرمانیه</td>
+                            <td data-label="آخرین پیگیری">امروز</td>
+                            <td data-label="وضعیت"><span class="badge badge-active">فعال</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="مشتری">
+                                <div class="customer-name">
+                                    <div class="customer-avatar">ع</div>
+                                    <span>علی کریمی</span>
+                                </div>
+                            </td>
+                            <td data-label="نوع درخواست">فروشنده</td>
+                            <td data-label="بودجه">—</td>
+                            <td data-label="منطقه مورد نظر">سعادت‌آباد</td>
+                            <td data-label="آخرین پیگیری">دیروز</td>
+                            <td data-label="وضعیت"><span class="badge badge-followup">نیازمند پیگیری</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="مشتری">
+                                <div class="customer-name">
+                                    <div class="customer-avatar">م</div>
+                                    <span>مریم محمدی</span>
+                                </div>
+                            </td>
+                            <td data-label="نوع درخواست">مستأجر</td>
+                            <td data-label="بودجه">۳۰ تا ۵۰ میلیون</td>
+                            <td data-label="منطقه مورد نظر">ونک، جردن</td>
+                            <td data-label="آخرین پیگیری">۲ روز پیش</td>
+                            <td data-label="وضعیت"><span class="badge badge-active">فعال</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="مشتری">
+                                <div class="customer-name">
+                                    <div class="customer-avatar">ر</div>
+                                    <span>رضا صادقی</span>
+                                </div>
+                            </td>
+                            <td data-label="نوع درخواست">خریدار</td>
+                            <td data-label="بودجه">۱۵ تا ۲۰ میلیارد</td>
+                            <td data-label="منطقه مورد نظر">شهرک غرب</td>
+                            <td data-label="آخرین پیگیری">۵ روز پیش</td>
+                            <td data-label="وضعیت"><span class="badge badge-pending">در انتظار</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="static/js/app.js"></script>
+</body>
+</html>

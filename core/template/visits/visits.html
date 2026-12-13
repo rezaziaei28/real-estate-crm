@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قرارهای بازدید | MalekFlow</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/visits.css">
+</head>
+<body data-page="visits">
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-text">
+                    <h1>MalekFlow</h1>
+                    <p>مدیریت املاک</p>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">×</button>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">فضای کاری</div>
+                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
+                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
+                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
+                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
+                <a href="visits.html" class="nav-link active"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
+                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
+                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
+                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                    <h1 class="page-title">قرارهای بازدید</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
+                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Header -->
+            <div class="page-header-row">
+                <p>برنامه بازدیدها و پیگیری جلسات مشتریان.</p>
+                <a href="#" class="btn-add-visit">＋ ثبت بازدید</a>
+            </div>
+
+            <!-- Mini Stats -->
+            <div class="mini-stats">
+                <div class="mini-stat-card">
+                    <h3>بازدید امروز</h3>
+                    <div class="value">۲</div>
+                </div>
+                <div class="mini-stat-card">
+                    <h3>این هفته</h3>
+                    <div class="value">۸</div>
+                </div>
+                <div class="mini-stat-card">
+                    <h3>انجام شده</h3>
+                    <div class="value">۲۴</div>
+                </div>
+                <div class="mini-stat-card">
+                    <h3>لغو شده</h3>
+                    <div class="value">۳</div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-wrapper">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>عنوان بازدید</th>
+                            <th>مشتری</th>
+                            <th>ملک</th>
+                            <th>تاریخ و ساعت</th>
+                            <th>موقعیت</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="عنوان بازدید">بازدید آپارتمان</td>
+                            <td data-label="مشتری">نگار احمدی</td>
+                            <td data-label="ملک">۱۲۵ متری نیاوران</td>
+                            <td data-label="تاریخ و ساعت">امروز · ۱۱:۳۰</td>
+                            <td data-label="موقعیت">نیاوران</td>
+                            <td data-label="وضعیت"><span class="badge badge-scheduled">برنامه‌ریزی شده</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="عنوان بازدید">بازدید ویلا</td>
+                            <td data-label="مشتری">علی کریمی</td>
+                            <td data-label="ملک">ویلای کردان</td>
+                            <td data-label="تاریخ و ساعت">امروز · ۱۵:۰۰</td>
+                            <td data-label="موقعیت">کردان</td>
+                            <td data-label="وضعیت"><span class="badge badge-scheduled">برنامه‌ریزی شده</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td data-label="عنوان بازدید">بازدید واحد تجاری</td>
+                            <td data-label="مشتری">رضا صادقی</td>
+                            <td data-label="ملک">مغازه جردن</td>
+                            <td data-label="تاریخ و ساعت">فردا · ۱۰:۰۰</td>
+                            <td data-label="موقعیت">جردن</td>
+                            <td data-label="وضعیت"><span class="badge badge-confirmed">تأیید شده</span></td>
+                            <td data-label="عملیات">
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="static/js/app.js"></script>
+</body>
+</html>
