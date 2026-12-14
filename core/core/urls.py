@@ -46,18 +46,10 @@ urlpatterns = [
     path('visits/', include('visits.urls')),
     path('cooperation/', include('cooperation.urls')),
     path('reports/', include('reports.urls')),
-    
-    # properties api
-    path('api/v1/properties/', include('properties.api.v1.urls')),
-
-    # customers api
-    path('api/v1/customers/', include('customers.api.v1.urls')),
 
     # visits api
-    path('api/v1/visits/', include('visits.api.v1.urls')),
 
-    # cooperation api
-    path('api/v1/cooperation/', include('cooperation.api.v1.urls')),
+    
     
     # Swagger
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
