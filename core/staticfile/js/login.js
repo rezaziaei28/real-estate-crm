@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (res.ok) {
-                    window.location.href = '/'; // Redirect فخ index.html
+                    window.location.href = '/'; // Redirect to index.html
                 } else {
                     errorText.textContent = 'Failed to send code';
                 }
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await res.json();
 
                 if (res.ok) {
-                    window.location.href = '/dashboard/';
+                    window.location.href = '/';
                 } else {
                     errorText.textContent = 'Invalid verification code';
                 }
