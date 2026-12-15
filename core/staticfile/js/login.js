@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         errorText.textContent = '';
 
         if (!isOtpStep) {
+            // Step 1: Request OTP
             const phone = phoneInput.value.trim();
             if (!/^09\d{9}$/.test(phone)) {
                 errorText.textContent = 'Invalid phone number';
@@ -47,7 +48,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (res.ok) {
-                    window.location.href = '/'; // Redirect to index.html
+                    // Show OTP step
+                    isOtpStep = true;
+                    phoneStep.classList.add('hidden');
+                    otpStep.classList.remove('hidden');
+                    title.textContent = 'Verification Code';
+                    subtitle.textContent = 'Enter the 6-digit code sent to your phone.';
+                    submitBtn.textContent = 'Verify & Login';
+                    otpInputs[0].focus();
                 } else {
                     errorText.textContent = 'Failed to send code';
                 }
@@ -58,6 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
         } else {
+            // Step 2: Verify OTP
             const code = Array.from(otpInputs).map(i => i.value).join('');
             if (code.length !== 6) {
                 errorText.textContent = 'Please enter the full 6-digit code';
@@ -72,10 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     body: JSON.stringify({ phone_number: currentPhone, code: code })
                 });
 
-                const data = await res.json();
-
                 if (res.ok) {
-                    window.location.href = '/';
+                    window.location.href = '/'; // Redirect to home page
                 } else {
                     errorText.textContent = 'Invalid verification code';
                 }
