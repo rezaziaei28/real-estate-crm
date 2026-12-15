@@ -7,6 +7,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from .serializers import (RegisterSerializer, CustomTokenObtainPairSerializer,
                            RequestOTPSerializer, VerifyOTPSerializer)
+from accounts.models import OTP
 
 class RegisterAPIView(generics.CreateAPIView):
       serializer_class = RegisterSerializer
@@ -69,3 +70,17 @@ class VerifyOTPView(APIView):
             )
 
             return response
+
+class DemoOTPView(APIView):
+      permission_classes = [AllowAny]
+
+      def post(self, request):
+            phone_number = request.data.get('phone_number')
+            if not phone_number:
+                  return Response({'error': 'Phone number is required'}, status=400)
+            
+            try:
+                  otp = OTP.objects.filter(phone_number=phone_number, is_used=False).latest('created_at')
+                  return Response({'code': otp.code})
+            except OTP.DoesNotExist:
+                  return Response({'error': 'No OTP found'}, status=404)
