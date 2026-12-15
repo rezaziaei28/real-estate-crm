@@ -1,12 +1,13 @@
 from django.urls import path, include
 
-from .views import LoginView, SettingsView
+from .views import LoginView, SettingsView, VerifyView
 
 app_name = 'accounts'
 
 urlpatterns = [
       # HTML views
       path('login/', LoginView.as_view(), name='login_page'),
+      path('verify/', VerifyView.as_view(), name='verify'),
 
       path('settings/', SettingsView.as_view(), name='settings'),
       # API v1
