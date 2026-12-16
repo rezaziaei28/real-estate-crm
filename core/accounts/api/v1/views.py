@@ -57,7 +57,8 @@ class VerifyOTPView(APIView):
                   "message": "Login successful",
                   "is_new_user": created,
                   "is_profile_complete": is_profile_complete,
-                  "redirect_to": "/accounts/register/" if not is_profile_complete else "/"
+                  "redirect_to": "/accounts/register/" if not is_profile_complete else "/",
+                  "phone_number": user.phone_number
             }, status=200)
 
             # Set tokens in HttpOnly cookies
@@ -131,3 +132,35 @@ class CompleteProfileView(APIView):
             profile.save()
             
             return Response({'message': 'Profile completed successfully'}, status=200)
+
+class CompleteProfileView(APIView):
+      permission_classes = [AllowAny]
+
+      def post(self, request):
+            phone_number = request.data.get('phone_number')
+            if not phone_number:
+                  return Response({'error': 'Phone number is required'}, status=400)
+
+            from accounts.models import User, Profile
+            try:
+                  user = User.objects.get(phone_number=phone_number)
+            except User.DoesNotExist:
+                  return Response({'error': 'User not found'}, status=404)
+
+            profile, created = Profile.objects.get_or_create(user=user)
+            
+            profile.first_name = request.data.get('first_name', profile.first_name)
+            profile.last_name = request.data.get('last_name', profile.last_name)
+            profile.national_id = request.data.get('national_id', profile.national_id)
+            profile.license_number = request.data.get('license_number', profile.license_number)
+            profile.save()
+
+            # Generate JWT tokens
+            from rest_framework_simplejwt.tokens import RefreshToken
+            refresh = RefreshToken.for_user(user)
+            access_token = str(refresh.access_token)
+
+            response = Response({'message': 'Profile completed successfully'}, status=200)
+            response.set_cookie('access_token', access_token, httponly=True, samesite='Lax')
+            response.set_cookie('refresh_token', str(refresh), httponly=True, samesite='Lax')
+            return response
