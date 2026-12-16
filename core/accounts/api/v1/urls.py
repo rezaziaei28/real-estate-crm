@@ -2,7 +2,8 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import (RegisterAPIView, RegisterAPIView, LoginView,
-                     RequestOTPView, VerifyOTPView, DemoOTPView)
+                     RequestOTPView, VerifyOTPView, DemoOTPView,
+                     CompleteProfileView,)
 
 app_name = 'accounts_api_v1'
 
@@ -13,6 +14,7 @@ urlpatterns = [
       path('login/', LoginView.as_view(), name='login'),
       path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
       path('otp/demo/', DemoOTPView.as_view(), name='otp_demo'),
+      path('profile/complete/', CompleteProfileView.as_view(), name='complete_profile'),
 
       path('otp/request/', RequestOTPView.as_view(), name='otp_request'),
       path('otp/verify/', VerifyOTPView.as_view(), name='otp_verify'),

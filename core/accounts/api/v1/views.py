@@ -4,6 +4,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework.permissions import IsAuthenticated
 
 from .serializers import (RegisterSerializer, CustomTokenObtainPairSerializer,
                            RequestOTPSerializer, VerifyOTPSerializer)
@@ -46,10 +47,15 @@ class VerifyOTPView(APIView):
             refresh = RefreshToken.for_user(user)
             access_token = str(refresh.access_token)
 
+            # Check if profile is complete
+            is_profile_complete = bool(user.profile.first_name and user.profile.last_name)
+
             # Create response
             response = Response({
                   "message": "Login successful",
-                  "is_new_user": created
+                  "is_new_user": created,
+                  "is_profile_complete": is_profile_complete,
+                  "redirect_to": "/accounts/register/" if not is_profile_complete else "/"
             }, status=200)
 
             # Set tokens in HttpOnly cookies
@@ -84,3 +90,28 @@ class DemoOTPView(APIView):
                   return Response({'code': otp.code})
             except OTP.DoesNotExist:
                   return Response({'error': 'No OTP found'}, status=404)
+
+class CompleteProfileView(APIView):
+      permission_classes = [AllowAny]
+
+      def post(self, request):
+            # Get token from cookie
+            raw_token = request.COOKIES.get('access_token')
+            if not raw_token:
+                  return Response({'error': 'Not authenticated'}, status=401)
+
+            from rest_framework_simplejwt.authentication import JWTAuthentication
+            try:
+                  validated_token = JWTAuthentication().get_validated_token(raw_token)
+                  user = JWTAuthentication().get_user(validated_token)
+            except Exception:
+                  return Response({'error': 'Invalid token'}, status=401)
+
+            profile = user.profile
+            profile.first_name = request.data.get('first_name', profile.first_name)
+            profile.last_name = request.data.get('last_name', profile.last_name)
+            profile.national_id = request.data.get('national_id', profile.national_id)
+            profile.license_number = request.data.get('license_number', profile.license_number)
+            profile.save()
+            
+            return Response({'message': 'Profile completed successfully'}, status=200)
