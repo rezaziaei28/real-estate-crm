@@ -15,6 +15,18 @@ The frontend design is ready, and I am currently working on the backend with Dja
 - **Frontend:** HTML, CSS, Vanilla JavaScript
 - **DevOps:** Docker, Docker Compose
 
+### 1. Setting Up a Custom User Model with Phone Number
+Since agents log in with their phone number, I created a custom `User` model and set `AUTH_USER_MODEL` in settings. This caused the classic `Reverse accessor clashes` error because the custom user model conflicted with Django's default `auth.User` groups and permissions. I fixed it by removing the default `User` from the migrations and pointing `AUTH_USER_MODEL` to `accounts.User` before running any migrations.
+
+### 2. Serving Static Files in Docker with Django
+When I ran the project with `docker-compose`, the login page loaded but CSS and JS files returned `404`. The issue was that the `staticfile` directory was not mounted correctly inside the container, and `STATICFILES_DIRS` was not set. I fixed it by adding `BASE_DIR / 'staticfile'` to `STATICFILES_DIRS` and ensuring the volume mapping in `docker-compose.yml` included the entire `core` folder.
+
+### 3. JWT Authentication with Cookies and Django Middleware
+I decided to use JWT for the API instead of session authentication. I stored the tokens in HttpOnly cookies for security, but then Django's `LoginRequiredMixin` could not recognize the logged-in user because it relies on `request.user` set by the session middleware. I created a custom `JWTAuthenticationMiddleware` that reads the access token from the cookie and sets `request.user` before the view runs. This made both the DRF API views and the regular Django HTML views work with the same JWT cookie.
+
+### 4. Separate Registration Flow After OTP
+After OTP verification, new agents needed to complete their profile (first name, last name, national ID, license number) before accessing the dashboard. I added a check in the `VerifyOTPView` to see if the profile was complete, and returned a `redirect_to` field in the response. The frontend then redirected new users to `/accounts/register/` and returning users to `/`. I also had to keep the phone number in `sessionStorage` so the registration page could send it along with the profile data to the API.
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
