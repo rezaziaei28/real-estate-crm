@@ -16,3 +16,6 @@ class VerifyView(TemplateView):
         context = super().get_context_data(**kwargs)
         context['phone'] = self.request.GET.get('phone', '')
         return context
+
+class RegisterView(TemplateView):
+    template_name = 'accounts/register.html'
