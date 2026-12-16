@@ -132,12 +132,14 @@
                     const res = await fetch('/accounts/api/v1/otp/verify/', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
                         body: JSON.stringify({ phone_number: phone, code: code })
                     });
 
                     if (res.ok) {
                         const data = await res.json();
                         sessionStorage.removeItem('otp_phone');
+                        sessionStorage.setItem('otp_phone', data.phone_number);
                         window.location.href = data.redirect_to || '/';
                     } else {
                         errorText.textContent = 'Invalid verification code';
