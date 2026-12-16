@@ -76,10 +76,18 @@
                 submitBtn.textContent = 'در حال ذخیره...';
 
                 try {
+                    const phone = sessionStorage.getItem('otp_phone');
+                    if (!phone) {
+                        errorText.textContent = 'Phone number is missing. Please login again.';
+                        return;
+                    }
+
                     const res = await fetch('/accounts/api/v1/profile/complete/', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
                         body: JSON.stringify({
+                            phone_number: phone,
                             first_name: firstName,
                             last_name: lastName,
                             national_id: nationalId,
