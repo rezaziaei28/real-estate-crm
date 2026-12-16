@@ -1,0 +1,90 @@
+/* =========================================================
+   REGISTER / COMPLETE PROFILE PAGE
+   ========================================================= */
+
+/* Card */
+.auth-card {
+    max-width: 460px;
+}
+
+/* Form area */
+.auth-form-area {
+    padding: 24px;
+}
+
+/* Form groups */
+.form-group {
+    text-align: right;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+.form-group input {
+    width: 100%;
+    height: 46px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0 16px;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: var(--font-fa);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Submit button */
+.btn-auth {
+    width: 100%;
+    height: 48px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 8px;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.btn-auth:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* Error */
+.error-text {
+    color: #ef4444;
+    font-size: 13px;
+    margin-bottom: 12px;
+    min-height: 20px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .auth-card {
+        max-width: 100%;
+    }
+}
