@@ -1,191 +1,127 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فایل‌های ملکی | MalekFlow</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/properties.css">
-</head>
-<body data-page="properties">
-    <div class="app-shell">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark">M</div>
-                <div class="brand-text">
-                    <h1>MalekFlow</h1>
-                    <p>مدیریت املاک</p>
-                </div>
-                <button class="sidebar-close" id="sidebarClose">×</button>
-            </div>
-            <div class="nav-section">
-                <div class="nav-label">فضای کاری</div>
-                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
-                <a href="properties.html" class="nav-link active"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
-                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
-                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
-                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
-                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
-                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
-                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
-            </div>
-        </aside>
+{% extends 'base.html' %}
+{% load static %}
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Topbar -->
-            <div class="topbar">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                    <h1 class="page-title">فایل‌های ملکی</h1>
-                </div>
-                <div class="topbar-actions">
-                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
-                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-                    </button>
-                </div>
-            </div>
+{% block title %}فایل‌های ملکی | MalekFlow{% endblock %}
+{% block page_name %}properties{% endblock %}
+{% block page_title %}فایل‌های ملکی{% endblock %}
 
-            <!-- Header & Add Button (New Design) -->
-            <div class="page-header-row">
-                <p>همه فایل‌های دفتر را مدیریت و به‌روز کن.</p>
-                <a href="#" class="btn-add-property">＋ افزودن فایل</a>
-            </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/properties.css' %}">
+{% endblock %}
 
-            <!-- Toolbar (Search & Filters) -->
-            <div class="toolbar">
-                <div class="toolbar-search">
-                    <span>⌕</span>
-                    <input type="text" placeholder="جستجو بر اساس عنوان، محله یا کد فایل...">
-                </div>
-                <select class="custom-select">
-                    <option>همه معاملات</option>
-                    <option>فروش</option>
-                    <option>اجاره</option>
-                </select>
-                <select class="custom-select">
-                    <option>همه نوع ملک</option>
-                    <option>آپارتمان</option>
-                    <option>ویلا</option>
-                    <option>تجاری</option>
-                </select>
-            </div>
+{% block content %}
+<!-- Header -->
+<div class="page-header-row">
+    <p>همه فایل‌های دفتر را مدیریت و به‌روز کن.</p>
+    <button class="btn-add-property" id="addPropertyBtn">＋ افزودن فایل</button>
+</div>
 
-            <!-- Properties Grid -->
-            <div class="properties-grid">
-                
-                <!-- Property Card 1 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600');">
-                        <span class="property-badge badge-sale">فروش</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>آپارتمان مدرن نیاوران</h3>
-                        <p class="property-location">📍 تهران، نیاوران · کد ۱۰۴۲</p>
-                        <div class="property-price">۱۲.۸ میلیارد تومان</div>
-                        <div class="property-meta">
-                            <span>▣ ۱۲۵ متر</span>
-                            <span>♧ ۳ خواب</span>
-                            <span>⌂ طبقه ۴</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-                <!-- Property Card 2 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600588841000-7f2b2e4b7b9d?w=600');">
-                        <span class="property-badge badge-sale">فروش</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>ویلای دوبلکس کردان</h3>
-                        <p class="property-location">📍 البرز، کردان · کد ۱۰۳۸</p>
-                        <div class="property-price">۱۸.۵ میلیارد تومان</div>
-                        <div class="property-meta">
-                            <span>▣ ۳۲۰ متر</span>
-                            <span>♧ ۴ خواب</span>
-                            <span>⌂ دوبلکس</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-                <!-- Property Card 3 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600');">
-                        <span class="property-badge badge-rent">اجاره</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>واحد خوش‌نقشه ونک</h3>
-                        <p class="property-location">📍 تهران، ونک · کد ۱۰۳۱</p>
-                        <div class="property-price">۴۵ میلیون تومان / ماه</div>
-                        <div class="property-meta">
-                            <span>▣ ۹۰ متر</span>
-                            <span>♧ ۲ خواب</span>
-                            <span>⌂ طبقه ۲</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-                <!-- Property Card 4 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600');">
-                        <span class="property-badge badge-sale">فروش</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>مغازه بر خیابان جردن</h3>
-                        <p class="property-location">📍 تهران، جردن · کد ۱۰۲۶</p>
-                        <div class="property-price">۹.۲ میلیارد تومان</div>
-                        <div class="property-meta">
-                            <span>▣ ۶۸ متر</span>
-                            <span>♧ تجاری</span>
-                            <span>⌂ همکف</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-                <!-- Property Card 5 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600');">
-                        <span class="property-badge badge-sale">فروش</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>آپارتمان نوساز شهرک غرب</h3>
-                        <p class="property-location">📍 تهران، شهرک غرب · کد ۱۰۲۰</p>
-                        <div class="property-price">۱۵.۳ میلیارد تومان</div>
-                        <div class="property-meta">
-                            <span>▣ ۱۵۰ متر</span>
-                            <span>♧ ۳ خواب</span>
-                            <span>⌂ طبقه ۷</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-                <!-- Property Card 6 -->
-                <div class="property-card">
-                    <div class="property-image" style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600');">
-                        <span class="property-badge badge-rent">اجاره</span>
-                    </div>
-                    <div class="property-info">
-                        <h3>خانه حیاط‌دار تجریش</h3>
-                        <p class="property-location">📍 تهران، تجریش · کد ۱۰۱۴</p>
-                        <div class="property-price">۱۲۰ میلیون تومان / ماه</div>
-                        <div class="property-meta">
-                            <span>▣ ۲۲۰ متر</span>
-                            <span>♧ ۳ خواب</span>
-                            <span>⌂ حیاط‌دار</span>
-                        </div>
-                        <a href="#" class="property-view-btn">مشاهده ملک ←</a>
-                    </div>
-                </div>
-
-            </div>
-        </main>
+<!-- Toolbar -->
+<div class="toolbar">
+    <div class="toolbar-search">
+        <span>⌕</span>
+        <input type="text" id="searchInput" placeholder="جستجو بر اساس عنوان یا آدرس...">
     </div>
-    <script src="static/js/app.js"></script>
-</body>
-</html>
+    <select class="custom-select" id="dealFilter">
+        <option value="">همه معاملات</option>
+        <option value="sale">فروش</option>
+        <option value="rent">اجاره</option>
+    </select>
+    <select class="custom-select" id="typeFilter">
+        <option value="">همه نوع ملک</option>
+        <option value="apartment">آپارتمان</option>
+        <option value="villa">ویلا</option>
+        <option value="commercial">تجاری</option>
+    </select>
+</div>
+
+<!-- Properties Grid -->
+<div class="properties-grid" id="propertiesGrid">
+    <p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">در حال بارگذاری...</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('propertiesGrid');
+    const searchInput = document.getElementById('searchInput');
+    const dealFilter = document.getElementById('dealFilter');
+    const typeFilter = document.getElementById('typeFilter');
+
+    async function loadProperties() {
+        const params = new URLSearchParams();
+        if (searchInput.value) params.append('search', searchInput.value);
+        if (dealFilter.value) params.append('deal_type', dealFilter.value);
+        if (typeFilter.value) params.append('property_type', typeFilter.value);
+
+        try {
+            const res = await fetch(`/api/v1/?${params.toString()}`, {
+                credentials: 'include'
+            });
+
+            if (!res.ok) {
+                grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">خطا در بارگذاری اطلاعات</p>';
+                return;
+            }
+
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : data.results || [];
+
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">هنوز فایلی ثبت نشده است.</p>';
+                return;
+            }
+
+            grid.innerHTML = items.map(prop => `
+                <div class="property-card">
+                    <div class="property-image" style="background-image: url('${prop.images && prop.images.length > 0 ? prop.images[0].image : ''}');">
+                        <span class="property-badge ${prop.deal_type === 'sale' ? 'badge-sale' : 'badge-rent'}">${prop.deal_type === 'sale' ? 'فروش' : 'اجاره'}</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>${prop.title}</h3>
+                        <p class="property-location">📍 ${prop.address}</p>
+                        <div class="property-price">${Number(prop.price).toLocaleString('fa-IR')} تومان</div>
+                        <div class="property-meta">
+                            <span>▣ ${prop.area} متر</span>
+                            <span>♧ ${prop.rooms} خواب</span>
+                            <span>⌂ طبقه ${prop.floor}</span>
+                        </div>
+                        <a href="#" class="property-view-btn" data-id="${prop.id}">مشاهده ملک ←</a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Attach click handlers for view buttons
+            grid.querySelectorAll('.property-view-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const id = btn.dataset.id;
+                    // Later: redirect to detail page or open modal
+                    alert('Property ID: ' + id);
+                });
+            });
+        } catch (err) {
+            grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">خطا در ارتباط با سرور</p>';
+        }
+    }
+
+    // Initial load
+    loadProperties();
+
+    // Search & Filter
+    let searchTimeout;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(loadProperties, 300);
+    });
+    dealFilter.addEventListener('change', loadProperties);
+    typeFilter.addEventListener('change', loadProperties);
+
+    // Add property button (placeholder)
+    document.getElementById('addPropertyBtn').addEventListener('click', () => {
+        alert('Form for adding property will be added soon');
+    });
+});
+</script>
+{% endblock %}
