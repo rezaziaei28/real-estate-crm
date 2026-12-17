@@ -12,13 +12,65 @@
 <body data-page="{% block page_name %}dashboard{% endblock %}">
     <div class="app-shell">
         
-        {% block sidebar %}
-        <!-- Sidebar will be here -->
-        {% endblock %}
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-text">
+                    <h1>MalekFlow</h1>
+                    <p>مدیریت املاک</p>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">×</button>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">فضای کاری</div>
+                <a href="{% url 'properties:index' %}" class="nav-link {% if request.resolver_match.namespace == 'properties' and request.resolver_match.url_name == 'index' %}active{% endif %}">
+                    <span class="nav-icon">⌂</span><span>داشبورد</span>
+                </a>
+                <a href="{% url 'properties:property_list' %}" class="nav-link {% if request.resolver_match.url_name == 'property_list' %}active{% endif %}">
+                    <span class="nav-icon">▤</span><span>فایل‌های ملکی</span>
+                </a>
+                <a href="{% url 'customers:customer_list' %}" class="nav-link {% if request.resolver_match.namespace == 'customers' %}active{% endif %}">
+                    <span class="nav-icon">♧</span><span>مشتریان</span>
+                </a>
+                <a href="{% url 'visits:visit_list' %}" class="nav-link {% if request.resolver_match.namespace == 'visits' %}active{% endif %}">
+                    <span class="nav-icon">▦</span><span>قرارهای بازدید</span>
+                </a>
+                <a href="{% url 'cooperation:cooperation_list' %}" class="nav-link {% if request.resolver_match.namespace == 'cooperation' %}active{% endif %}">
+                    <span class="nav-icon">⇄</span><span>شبکه همکاری</span>
+                </a>
+                <a href="{% url 'reports:report_list' %}" class="nav-link {% if request.resolver_match.namespace == 'reports' %}active{% endif %}">
+                    <span class="nav-icon">▥</span><span>گزارش‌ها</span>
+                </a>
+                <a href="{% url 'accounts:settings' %}" class="nav-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}">
+                    <span class="nav-icon">⚙</span><span>تنظیمات</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link" style="color: #ef4444;">
+                    <span class="nav-icon">↩</span><span>خروج</span>
+                </a>
+            </div>
+        </aside>
 
+        <!-- Main Content -->
         <main class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                    <h1 class="page-title">{% block page_title %}داشبورد{% endblock %}</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
+                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                    </button>
+                </div>
+            </div>
+
             {% block content %}
-            <!-- Main content goes here -->
             {% endblock %}
         </main>
     </div>
