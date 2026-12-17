@@ -27,6 +27,11 @@ I decided to use JWT for the API instead of session authentication. I stored the
 ### 4. Separate Registration Flow After OTP
 After OTP verification, new agents needed to complete their profile (first name, last name, national ID, license number) before accessing the dashboard. I added a check in the `VerifyOTPView` to see if the profile was complete, and returned a `redirect_to` field in the response. The frontend then redirected new users to `/accounts/register/` and returning users to `/`. I also had to keep the phone number in `sessionStorage` so the registration page could send it along with the profile data to the API.
 
+### 5. API Authentication with JWT Cookies
+When I connected the dashboard to the API using `fetch`, I got a `401 Unauthorized` error even though I was logged in. The problem was that DRF's default JWT authentication only reads the token from the `Authorization` header, not from cookies. Since I stored tokens in HttpOnly cookies for security, I created a custom authentication class (`CustomJWTAuthentication`) that reads the token from the `access_token` cookie. I also added a middleware (`JWTAuthenticationMiddleware`) to populate `request.user` for regular Django views. After creating the `authenticate.py` file and updating `DEFAULT_AUTHENTICATION_CLASSES` in settings, the API calls worked.
+
+---
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
