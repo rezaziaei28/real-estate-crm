@@ -1,0 +1,256 @@
+/* =========================================================
+   MATCHING PAGE
+   ========================================================= */
+
+/* Page Header */
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+.page-header-row::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    opacity: 0.4;
+    pointer-events: none;
+}
+.page-header-row p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Customer Selector Panel (New Design) */
+.customer-selector-panel {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+.customer-selector-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.customer-selector-panel h2 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.customer-selector-panel h2::before {
+    content: '🔍';
+    font-size: 20px;
+}
+.customer-selector-panel p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* Search & Select Wrapper */
+.search-select-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+.search-select-wrapper .search-box {
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0 16px;
+    height: 48px;
+    transition: var(--transition);
+}
+.search-select-wrapper .search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.search-select-wrapper .search-box span {
+    color: var(--text-muted);
+    font-size: 18px;
+}
+.search-select-wrapper .search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    width: 100%;
+    font-size: 14px;
+}
+.search-select-wrapper .custom-select {
+    flex: 1;
+    min-width: 220px;
+    height: 48px;
+}
+
+/* Match Result Header */
+.match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.match-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+}
+.match-header span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Matches Grid */
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* Match Card (Compact 3:4 Ratio) */
+.match-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--border-hover);
+}
+
+/* Match Score Badge */
+.match-score {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.match-score span { color: #10b981; }
+
+/* Match Image */
+.match-image {
+    height: 180px; /* Adjusted for a better visual */
+    background-size: cover;
+    background-position: center;
+}
+
+/* Match Info */
+.match-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+.match-info h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.match-info .location {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+.match-info .price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+/* Match Meta Tags */
+.match-meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+    margin-bottom: 12px;
+}
+.match-tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+}
+.match-tag.success { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.match-tag.partial { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+/* View Button */
+.property-view-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    text-decoration: none;
+}
+.property-view-btn:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header-row { flex-direction: column; align-items: stretch; text-align: center; }
+    .customer-selector-panel { padding: 16px; }
+    .match-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .matches-grid { grid-template-columns: 1fr; }
+    .search-select-wrapper { flex-direction: column; align-items: stretch; }
+    .search-select-wrapper .search-box, .search-select-wrapper .custom-select { width: 100%; }
+}
