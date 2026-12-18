@@ -94,44 +94,6 @@ class DemoOTPView(APIView):
             except OTP.DoesNotExist:
                   return Response({'error': 'No OTP found'}, status=404)
 
-class DemoOTPView(APIView):
-      permission_classes = [AllowAny]
-
-      def post(self, request):
-            phone_number = request.data.get('phone_number')
-            if not phone_number:
-                  return Response({'error': 'Phone number is required'}, status=400)
-            
-            try:
-                  otp = OTP.objects.filter(phone_number=phone_number, is_used=False).latest('created_at')
-                  return Response({'code': otp.code})
-            except OTP.DoesNotExist:
-                  return Response({'error': 'No OTP found'}, status=404)
-
-class CompleteProfileView(APIView):
-      permission_classes = [AllowAny]
-
-      def post(self, request):
-            # Get token from cookie
-            raw_token = request.COOKIES.get('access_token')
-            if not raw_token:
-                  return Response({'error': 'Not authenticated'}, status=401)
-
-            from rest_framework_simplejwt.authentication import JWTAuthentication
-            try:
-                  validated_token = JWTAuthentication().get_validated_token(raw_token)
-                  user = JWTAuthentication().get_user(validated_token)
-            except Exception:
-                  return Response({'error': 'Invalid token'}, status=401)
-
-            profile = user.profile
-            profile.first_name = request.data.get('first_name', profile.first_name)
-            profile.last_name = request.data.get('last_name', profile.last_name)
-            profile.national_id = request.data.get('national_id', profile.national_id)
-            profile.license_number = request.data.get('license_number', profile.license_number)
-            profile.save()
-            
-            return Response({'message': 'Profile completed successfully'}, status=200)
 
 class CompleteProfileView(APIView):
       permission_classes = [AllowAny]
