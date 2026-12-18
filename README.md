@@ -15,6 +15,12 @@ The frontend design is ready, and I am currently working on the backend with Dja
 - **Frontend:** HTML, CSS, Vanilla JavaScript
 - **DevOps:** Docker, Docker Compose
 
+---
+
+# Challenges I Faced and Solved
+
+Building this project wasn't just about writing code. I ran into several real-world problems that took time to solve. Here are the main ones:
+
 ### 1. Setting Up a Custom User Model with Phone Number
 Since agents log in with their phone number, I created a custom `User` model and set `AUTH_USER_MODEL` in settings. This caused the classic `Reverse accessor clashes` error because the custom user model conflicted with Django's default `auth.User` groups and permissions. I fixed it by removing the default `User` from the migrations and pointing `AUTH_USER_MODEL` to `accounts.User` before running any migrations.
 
