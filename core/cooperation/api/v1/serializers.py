@@ -3,9 +3,10 @@ from rest_framework import serializers
 from cooperation.models import CooperationRequest
 from properties.models import Property
 
-
 class CooperationRequestSerializer(serializers.ModelSerializer):
       property_title = serializers.ReadOnlyField(source='property.title')
+      property_address = serializers.ReadOnlyField(source='property.address')
+      property_price = serializers.ReadOnlyField(source='property.price')
       requester_name = serializers.SerializerMethodField()
       owner_name = serializers.SerializerMethodField()
 
