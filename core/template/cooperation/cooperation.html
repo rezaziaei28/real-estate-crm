@@ -1,130 +1,112 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شبکه همکاری | MalekFlow</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/cooperation.css">
-</head>
-<body data-page="cooperation">
-    <div class="app-shell">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark">M</div>
-                <div class="brand-text">
-                    <h1>MalekFlow</h1>
-                    <p>مدیریت املاک</p>
-                </div>
-                <button class="sidebar-close" id="sidebarClose">×</button>
-            </div>
-            <div class="nav-section">
-                <div class="nav-label">فضای کاری</div>
-                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
-                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
-                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
-                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
-                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
-                <a href="cooperation.html" class="nav-link active"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
-                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
-                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
-            </div>
-        </aside>
+{% extends 'base.html' %}
+{% load static %}
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Topbar -->
-            <div class="topbar">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                    <h1 class="page-title">شبکه همکاری</h1>
-                </div>
-                <div class="topbar-actions">
-                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
-                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-                    </button>
-                </div>
-            </div>
+{% block title %}شبکه همکاری | MalekFlow{% endblock %}
+{% block page_name %}cooperation{% endblock %}
+{% block page_title %}شبکه همکاری{% endblock %}
 
-            <!-- Header -->
-            <div class="page-header-row">
-                <p>فایل‌های همکاران و فرصت‌های همکاری را پیدا کن.</p>
-                <a href="#" class="btn-add-coop">＋ ثبت فایل همکاری</a>
-            </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cooperation.css' %}">
+{% endblock %}
 
-            <!-- Toolbar -->
-            <div class="toolbar">
-                <div class="toolbar-search">
-                    <span>⌕</span>
-                    <input type="text" placeholder="جستجوی فایل یا منطقه...">
-                </div>
-                <select class="custom-select">
-                    <option>همه مناطق</option>
-                    <option>تهران</option>
-                    <option>کرج</option>
-                </select>
-                <select class="custom-select">
-                    <option>همه نوع معاملات</option>
-                    <option>فروش</option>
-                    <option>اجاره</option>
-                </select>
-            </div>
+{% block content %}
+<!-- Header -->
+<div class="page-header-row">
+    <p>فایل‌های همکاران و فرصت‌های همکاری را پیدا کن.</p>
+    <button class="btn-add-coop" id="addCoopBtn">＋ ثبت فایل همکاری</button>
+</div>
 
-            <!-- Cooperation Grid -->
-            <div class="cooperation-grid">
-                
-                <!-- Coop Card 1 -->
-                <div class="coop-card">
-                    <div class="coop-image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600');">
-                        <span class="coop-badge">درخواست همکاری</span>
-                    </div>
-                    <div class="coop-info">
-                        <h3>آپارتمان لوکس ۱۸۰ متری</h3>
-                        <p class="coop-location">📍 فرمانیه · ۳ خواب · نوساز</p>
-                        <div class="coop-price">۲۲ میلیارد تومان</div>
-                        <div class="coop-meta">ثبت توسط املاک آفتاب · ۲ ساعت پیش</div>
-                        <div class="coop-actions">
-                            <a href="#" class="btn-view-coop">مشاهده ملک ←</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coop Card 2 -->
-                <div class="coop-card">
-                    <div class="coop-image" style="background-image: url('https://images.unsplash.com/photo-1600588841000-7f2b2e4b7b9d?w=600');">
-                        <span class="coop-badge">درخواست همکاری</span>
-                    </div>
-                    <div class="coop-info">
-                        <h3>ویلای استخردار</h3>
-                        <p class="coop-location">📍 کردان · زمین ۷۰۰ متر</p>
-                        <div class="coop-price">۲۶ میلیارد تومان</div>
-                        <div class="coop-meta">ثبت توسط خانه سبز · امروز</div>
-                        <div class="coop-actions">
-                            <a href="#" class="btn-view-coop">مشاهده ملک ←</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Coop Card 3 -->
-                <div class="coop-card">
-                    <div class="coop-image" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600');">
-                        <span class="coop-badge">درخواست همکاری</span>
-                    </div>
-                    <div class="coop-info">
-                        <h3>واحد اداری ۱۱۰ متری</h3>
-                        <p class="coop-location">📍 جردن · ۲ اتاق · پارکینگ</p>
-                        <div class="coop-price">۱۶ میلیارد تومان</div>
-                        <div class="coop-meta">ثبت توسط املاک پارس · ۴ ساعت پیش</div>
-                        <div class="coop-actions">
-                            <a href="#" class="btn-view-coop">مشاهده ملک ←</a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </main>
+<!-- Toolbar -->
+<div class="toolbar">
+    <div class="toolbar-search">
+        <span>⌕</span>
+        <input type="text" id="searchInput" placeholder="جستجوی فایل یا منطقه...">
     </div>
-    <script src="static/js/app.js"></script>
-</body>
-</html>
+    <select class="custom-select" id="statusFilter">
+        <option value="">همه وضعیت‌ها</option>
+        <option value="pending">در انتظار</option>
+        <option value="accepted">تأیید شده</option>
+        <option value="rejected">رد شده</option>
+    </select>
+</div>
+
+<!-- Cooperation Grid -->
+<div class="cooperation-grid" id="cooperationGrid">
+    <p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">در حال بارگذاری...</p>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('cooperationGrid');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+
+    const statusLabels = {
+        'pending': 'در انتظار',
+        'accepted': 'تأیید شده',
+        'rejected': 'رد شده'
+    };
+
+    async function loadCooperation() {
+        const params = new URLSearchParams();
+        if (searchInput.value) params.append('search', searchInput.value);
+        if (statusFilter.value) params.append('status', statusFilter.value);
+
+        try {
+            const res = await fetch(`/cooperation/api/v1/?${params.toString()}`, {
+                credentials: 'include'
+            });
+
+            if (!res.ok) {
+                grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">خطا در بارگذاری اطلاعات</p>';
+                return;
+            }
+
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : data.results || [];
+
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">هنوز درخواست همکاری ثبت نشده است.</p>';
+                return;
+            }
+
+            grid.innerHTML = items.map(coop => `
+                <div class="coop-card">
+                    <div class="coop-image" style="background-image: url('${coop.property_image || ''}');">
+                        <span class="coop-badge">${statusLabels[coop.status] || coop.status}</span>
+                    </div>
+                    <div class="coop-info">
+                        <h3>${coop.property_title || 'ملک'}</h3>
+                        <p class="coop-location">📍 ${coop.property_address || '—'}</p>
+                        <div class="coop-price">${coop.property_price ? Number(coop.property_price).toLocaleString('fa-IR') + ' تومان' : '—'}</div>
+                        <div class="coop-meta">
+                            ثبت توسط ${coop.requester_name || '—'} · ${new Date(coop.created_at).toLocaleDateString('fa-IR')}
+                        </div>
+                        <div class="coop-actions">
+                            <a href="#" class="btn-view-coop" data-id="${coop.id}">مشاهده ملک ←</a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        } catch (err) {
+            grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">خطا در ارتباط با سرور</p>';
+        }
+    }
+
+    loadCooperation();
+
+    let searchTimeout;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(loadCooperation, 300);
+    });
+    statusFilter.addEventListener('change', loadCooperation);
+
+    document.getElementById('addCoopBtn').addEventListener('click', () => {
+        alert('Form for adding cooperation will be added soon');
+    });
+});
+</script>
+{% endblock %}
