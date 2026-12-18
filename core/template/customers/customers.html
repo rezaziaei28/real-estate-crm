@@ -1,168 +1,145 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مشتریان | MalekFlow</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/customers.css">
-</head>
-<body data-page="customers">
-    <div class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark">M</div>
-                <div class="brand-text">
-                    <h1>MalekFlow</h1>
-                    <p>مدیریت املاک</p>
-                </div>
-                <button class="sidebar-close" id="sidebarClose">×</button>
-            </div>
-            <div class="nav-section">
-                <div class="nav-label">فضای کاری</div>
-                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
-                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
-                <a href="customers.html" class="nav-link active"><span class="nav-icon">♧</span><span>مشتریان</span></a>
-                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
-                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
-                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
-                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
-                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
-            </div>
-        </aside>
+{% extends 'base.html' %}
+{% load static %}
 
-        <main class="main-content">
-            <div class="topbar">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                    <h1 class="page-title">مشتریان</h1>
-                </div>
-                <div class="topbar-actions">
-                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
-                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-                    </button>
-                </div>
-            </div>
+{% block title %}مشتریان | MalekFlow{% endblock %}
+{% block page_name %}customers{% endblock %}
+{% block page_title %}مشتریان{% endblock %}
 
-            <div class="page-header-row">
-                <p>ارتباطات، درخواست‌ها و پیگیری مشتریان دفتر.</p>
-                <a href="#" class="btn-add-customer">＋ افزودن مشتری</a>
-            </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customers.css' %}">
+{% endblock %}
 
-            <div class="toolbar">
-                <div class="toolbar-search">
-                    <span>⌕</span>
-                    <input type="text" placeholder="جستجوی نام یا شماره موبایل...">
-                </div>
-                <select class="custom-select">
-                    <option>همه مشتریان</option>
-                    <option>خریدار</option>
-                    <option>فروشنده</option>
-                    <option>مستأجر</option>
-                </select>
-                <select class="custom-select">
-                    <option>همه وضعیت‌ها</option>
-                    <option>نیازمند پیگیری</option>
-                    <option>فعال</option>
-                    <option>در انتظار</option>
-                </select>
-            </div>
+{% block content %}
+<!-- Header -->
+<div class="page-header-row">
+    <p>ارتباطات، درخواست‌ها و پیگیری مشتریان دفتر.</p>
+    <button class="btn-add-customer" id="addCustomerBtn">＋ افزودن مشتری</button>
+</div>
 
-            <div class="table-wrapper">
-                <table class="custom-table">
-                    <thead>
-                        <tr>
-                            <th>مشتری</th>
-                            <th>نوع درخواست</th>
-                            <th>بودجه</th>
-                            <th>منطقه مورد نظر</th>
-                            <th>آخرین پیگیری</th>
-                            <th>وضعیت</th>
-                            <th>عملیات</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td data-label="مشتری">
-                                <div class="customer-name">
-                                    <div class="customer-avatar">ن</div>
-                                    <span>نگار احمدی</span>
-                                </div>
-                            </td>
-                            <td data-label="نوع درخواست">خریدار</td>
-                            <td data-label="بودجه">۸ تا ۱۲ میلیارد</td>
-                            <td data-label="منطقه مورد نظر">نیاوران، فرمانیه</td>
-                            <td data-label="آخرین پیگیری">امروز</td>
-                            <td data-label="وضعیت"><span class="badge badge-active">فعال</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td data-label="مشتری">
-                                <div class="customer-name">
-                                    <div class="customer-avatar">ع</div>
-                                    <span>علی کریمی</span>
-                                </div>
-                            </td>
-                            <td data-label="نوع درخواست">فروشنده</td>
-                            <td data-label="بودجه">—</td>
-                            <td data-label="منطقه مورد نظر">سعادت‌آباد</td>
-                            <td data-label="آخرین پیگیری">دیروز</td>
-                            <td data-label="وضعیت"><span class="badge badge-followup">نیازمند پیگیری</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td data-label="مشتری">
-                                <div class="customer-name">
-                                    <div class="customer-avatar">م</div>
-                                    <span>مریم محمدی</span>
-                                </div>
-                            </td>
-                            <td data-label="نوع درخواست">مستأجر</td>
-                            <td data-label="بودجه">۳۰ تا ۵۰ میلیون</td>
-                            <td data-label="منطقه مورد نظر">ونک، جردن</td>
-                            <td data-label="آخرین پیگیری">۲ روز پیش</td>
-                            <td data-label="وضعیت"><span class="badge badge-active">فعال</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td data-label="مشتری">
-                                <div class="customer-name">
-                                    <div class="customer-avatar">ر</div>
-                                    <span>رضا صادقی</span>
-                                </div>
-                            </td>
-                            <td data-label="نوع درخواست">خریدار</td>
-                            <td data-label="بودجه">۱۵ تا ۲۰ میلیارد</td>
-                            <td data-label="منطقه مورد نظر">شهرک غرب</td>
-                            <td data-label="آخرین پیگیری">۵ روز پیش</td>
-                            <td data-label="وضعیت"><span class="badge badge-pending">در انتظار</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </main>
+<!-- Toolbar -->
+<div class="toolbar">
+    <div class="toolbar-search">
+        <span>⌕</span>
+        <input type="text" id="searchInput" placeholder="جستجوی نام یا شماره موبایل...">
     </div>
-    <script src="static/js/app.js"></script>
-</body>
-</html>
+    <select class="custom-select" id="typeFilter">
+        <option value="">همه مشتریان</option>
+        <option value="buyer">خریدار</option>
+        <option value="seller">فروشنده</option>
+        <option value="tenant">مستأجر</option>
+    </select>
+    <select class="custom-select" id="statusFilter">
+        <option value="">همه وضعیت‌ها</option>
+        <option value="active">فعال</option>
+        <option value="followup">نیازمند پیگیری</option>
+        <option value="pending">در انتظار</option>
+    </select>
+</div>
+
+<!-- Table -->
+<div class="table-wrapper">
+    <table class="custom-table" id="customersTable">
+        <thead>
+            <tr>
+                <th>مشتری</th>
+                <th>نوع درخواست</th>
+                <th>بودجه</th>
+                <th>منطقه مورد نظر</th>
+                <th>آخرین پیگیری</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody id="customersBody">
+            <tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">در حال بارگذاری...</td></tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tbody = document.getElementById('customersBody');
+    const searchInput = document.getElementById('searchInput');
+    const typeFilter = document.getElementById('typeFilter');
+    const statusFilter = document.getElementById('statusFilter');
+
+    const typeLabels = {
+        'buyer': 'خریدار',
+        'seller': 'فروشنده',
+        'tenant': 'مستأجر'
+    };
+
+    const statusLabels = {
+        'active': 'فعال',
+        'followup': 'نیازمند پیگیری',
+        'pending': 'در انتظار'
+    };
+
+    async function loadCustomers() {
+        const params = new URLSearchParams();
+        if (searchInput.value) params.append('search', searchInput.value);
+        if (typeFilter.value) params.append('customer_type', typeFilter.value);
+        if (statusFilter.value) params.append('status', statusFilter.value);
+
+        try {
+            const res = await fetch(`/customers/api/v1/?${params.toString()}`, {
+                credentials: 'include'
+            });
+
+            if (!res.ok) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در بارگذاری اطلاعات</td></tr>';
+                return;
+            }
+
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : data.results || [];
+
+            if (items.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">هنوز مشتری ثبت نشده است.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = items.map(c => `
+                <tr>
+                    <td data-label="مشتری">
+                        <div class="customer-name">
+                            <div class="customer-avatar">${c.first_name ? c.first_name[0] : 'ب'}</div>
+                            <span>${c.first_name} ${c.last_name}</span>
+                        </div>
+                    </td>
+                    <td data-label="نوع درخواست">${typeLabels[c.customer_type] || c.customer_type}</td>
+                    <td data-label="بودجه">${c.budget || '—'}</td>
+                    <td data-label="منطقه مورد نظر">${c.preferred_area || '—'}</td>
+                    <td data-label="آخرین پیگیری">${new Date(c.last_followup).toLocaleDateString('fa-IR')}</td>
+                    <td data-label="وضعیت"><span class="badge badge-${c.status}">${statusLabels[c.status] || c.status}</span></td>
+                    <td data-label="عملیات">
+                        <div class="action-buttons">
+                            <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                            <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (err) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در ارتباط با سرور</td></tr>';
+        }
+    }
+
+    loadCustomers();
+
+    let searchTimeout;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(loadCustomers, 300);
+    });
+    typeFilter.addEventListener('change', loadCustomers);
+    statusFilter.addEventListener('change', loadCustomers);
+
+    document.getElementById('addCustomerBtn').addEventListener('click', () => {
+        alert('Form for adding customer will be added soon');
+    });
+});
+</script>
+{% endblock %}
