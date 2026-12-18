@@ -1,140 +1,146 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قرارهای بازدید | MalekFlow</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/visits.css">
-</head>
-<body data-page="visits">
-    <div class="app-shell">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark">M</div>
-                <div class="brand-text">
-                    <h1>MalekFlow</h1>
-                    <p>مدیریت املاک</p>
-                </div>
-                <button class="sidebar-close" id="sidebarClose">×</button>
-            </div>
-            <div class="nav-section">
-                <div class="nav-label">فضای کاری</div>
-                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
-                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
-                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
-                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
-                <a href="visits.html" class="nav-link active"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
-                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
-                <a href="reports.html" class="nav-link"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
-                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
-            </div>
-        </aside>
+{% extends 'base.html' %}
+{% load static %}
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Topbar -->
-            <div class="topbar">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                    <h1 class="page-title">قرارهای بازدید</h1>
-                </div>
-                <div class="topbar-actions">
-                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
-                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-                    </button>
-                </div>
-            </div>
+{% block title %}قرارهای بازدید | MalekFlow{% endblock %}
+{% block page_name %}visits{% endblock %}
+{% block page_title %}قرارهای بازدید{% endblock %}
 
-            <!-- Header -->
-            <div class="page-header-row">
-                <p>برنامه بازدیدها و پیگیری جلسات مشتریان.</p>
-                <a href="#" class="btn-add-visit">＋ ثبت بازدید</a>
-            </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+{% endblock %}
 
-            <!-- Mini Stats -->
-            <div class="mini-stats">
-                <div class="mini-stat-card">
-                    <h3>بازدید امروز</h3>
-                    <div class="value">۲</div>
-                </div>
-                <div class="mini-stat-card">
-                    <h3>این هفته</h3>
-                    <div class="value">۸</div>
-                </div>
-                <div class="mini-stat-card">
-                    <h3>انجام شده</h3>
-                    <div class="value">۲۴</div>
-                </div>
-                <div class="mini-stat-card">
-                    <h3>لغو شده</h3>
-                    <div class="value">۳</div>
-                </div>
-            </div>
+{% block content %}
+<!-- Header -->
+<div class="page-header-row">
+    <p>برنامه بازدیدها و پیگیری جلسات مشتریان.</p>
+    <button class="btn-add-visit" id="addVisitBtn">＋ ثبت بازدید</button>
+</div>
 
-            <!-- Table -->
-            <div class="table-wrapper">
-                <table class="custom-table">
-                    <thead>
-                        <tr>
-                            <th>عنوان بازدید</th>
-                            <th>مشتری</th>
-                            <th>ملک</th>
-                            <th>تاریخ و ساعت</th>
-                            <th>موقعیت</th>
-                            <th>وضعیت</th>
-                            <th>عملیات</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td data-label="عنوان بازدید">بازدید آپارتمان</td>
-                            <td data-label="مشتری">نگار احمدی</td>
-                            <td data-label="ملک">۱۲۵ متری نیاوران</td>
-                            <td data-label="تاریخ و ساعت">امروز · ۱۱:۳۰</td>
-                            <td data-label="موقعیت">نیاوران</td>
-                            <td data-label="وضعیت"><span class="badge badge-scheduled">برنامه‌ریزی شده</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td data-label="عنوان بازدید">بازدید ویلا</td>
-                            <td data-label="مشتری">علی کریمی</td>
-                            <td data-label="ملک">ویلای کردان</td>
-                            <td data-label="تاریخ و ساعت">امروز · ۱۵:۰۰</td>
-                            <td data-label="موقعیت">کردان</td>
-                            <td data-label="وضعیت"><span class="badge badge-scheduled">برنامه‌ریزی شده</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td data-label="عنوان بازدید">بازدید واحد تجاری</td>
-                            <td data-label="مشتری">رضا صادقی</td>
-                            <td data-label="ملک">مغازه جردن</td>
-                            <td data-label="تاریخ و ساعت">فردا · ۱۰:۰۰</td>
-                            <td data-label="موقعیت">جردن</td>
-                            <td data-label="وضعیت"><span class="badge badge-confirmed">تأیید شده</span></td>
-                            <td data-label="عملیات">
-                                <div class="action-buttons">
-                                    <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                                    <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </main>
-    </div>
-    <script src="static/js/app.js"></script>
-</body>
-</html>
+<!-- Filters -->
+<div class="mini-stats">
+    <button class="mini-stat-card active" data-filter="all">
+        <h3>همه</h3>
+        <div class="value" id="stat-all">-</div>
+    </button>
+    <button class="mini-stat-card" data-filter="today">
+        <h3>بازدید امروز</h3>
+        <div class="value" id="stat-today">-</div>
+    </button>
+    <button class="mini-stat-card" data-filter="scheduled">
+        <h3>برنامه‌ریزی شده</h3>
+        <div class="value" id="stat-scheduled">-</div>
+    </button>
+    <button class="mini-stat-card" data-filter="confirmed">
+        <h3>تأیید شده</h3>
+        <div class="value" id="stat-confirmed">-</div>
+    </button>
+    <button class="mini-stat-card" data-filter="done">
+        <h3>انجام شده</h3>
+        <div class="value" id="stat-done">-</div>
+    </button>
+</div>
+
+<!-- Table -->
+<div class="table-wrapper">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>عنوان بازدید</th>
+                <th>مشتری</th>
+                <th>ملک</th>
+                <th>تاریخ و ساعت</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody id="visitsBody">
+            <tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">در حال بارگذاری...</td></tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const tbody = document.getElementById('visitsBody');
+    const filterBtns = document.querySelectorAll('.mini-stat-card');
+
+    const statusLabels = {
+        'scheduled': 'برنامه‌ریزی شده',
+        'confirmed': 'تأیید شده',
+        'canceled': 'لغو شده',
+        'done': 'انجام شده'
+    };
+
+    let currentFilter = 'all';
+
+    async function loadVisits() {
+        const params = new URLSearchParams();
+        if (currentFilter !== 'all') params.append('status', currentFilter);
+
+        try {
+            const res = await fetch(`/visits/api/v1/?${params.toString()}`, {
+                credentials: 'include'
+            });
+
+            if (!res.ok) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در بارگذاری اطلاعات</td></tr>';
+                return;
+            }
+
+            const data = await res.json();
+            const items = Array.isArray(data) ? data : data.results || [];
+
+            // Update stats
+            document.getElementById('stat-all').textContent = items.length;
+            document.getElementById('stat-today').textContent = items.filter(v => {
+                const today = new Date().toISOString().split('T')[0];
+                return v.visit_date === today;
+            }).length;
+            document.getElementById('stat-scheduled').textContent = items.filter(v => v.status === 'scheduled').length;
+            document.getElementById('stat-confirmed').textContent = items.filter(v => v.status === 'confirmed').length;
+            document.getElementById('stat-done').textContent = items.filter(v => v.status === 'done').length;
+
+            if (items.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">هنوز بازدیدی ثبت نشده است.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = items.map(v => `
+                <tr>
+                    <td data-label="عنوان بازدید">بازدید ${v.property_title || 'ملک'}</td>
+                    <td data-label="مشتری">${v.customer_name || '—'}</td>
+                    <td data-label="ملک">${v.property_title || '—'}</td>
+                    <td data-label="تاریخ و ساعت">${new Date(v.visit_date).toLocaleDateString('fa-IR')} · ${v.visit_time}</td>
+                    <td data-label="وضعیت"><span class="badge badge-${v.status}">${statusLabels[v.status] || v.status}</span></td>
+                    <td data-label="عملیات">
+                        <div class="action-buttons">
+                            <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
+                            <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (err) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در ارتباط با سرور</td></tr>';
+        }
+    }
+
+    loadVisits();
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            loadVisits();
+        });
+    });
+
+    document.getElementById('addVisitBtn').addEventListener('click', () => {
+        alert('Form for adding visit will be added soon');
+    });
+});
+</script>
+{% endblock %}
