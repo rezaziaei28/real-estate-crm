@@ -1,0 +1,181 @@
+/* =========================================================
+   VISITS PAGE
+   ========================================================= */
+
+/* Page Header */
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+}
+.page-header-row::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    opacity: 0.4;
+    pointer-events: none;
+}
+.page-header-row p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-add-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+.btn-add-visit:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* Stats Cards (Mini) */
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.mini-stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.mini-stat-card h3 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+.mini-stat-card .value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Table */
+.table-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 13px;
+}
+.custom-table th, .custom-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.custom-table th {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+.custom-table tr:last-child td { border-bottom: none; }
+.custom-table tbody tr { transition: var(--transition); }
+.custom-table tbody tr:hover { background: var(--bg-primary); }
+
+/* Visits Badges */
+.badge-scheduled { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+.badge-confirmed { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+.badge-canceled { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+/* Action Buttons */
+.action-buttons { display: flex; align-items: center; gap: 8px; }
+.action-btn {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 16px; text-decoration: none;
+    transition: var(--transition);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+}
+.edit-btn:hover { background: var(--accent-glow); color: var(--accent); }
+.delete-btn:hover { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+/* --- MOBILE VIEW (Card Style) --- */
+@media (max-width: 768px) {
+    .page-header-row { flex-direction: column; align-items: stretch; text-align: center; }
+    .btn-add-visit { justify-content: center; }
+    
+    .table-wrapper { background: transparent; border: none; border-radius: 0; overflow: visible; }
+    .custom-table, .custom-table thead, .custom-table tbody, .custom-table th, .custom-table td, .custom-table tr { display: block; }
+    
+    .custom-table thead tr { position: absolute; top: -9999px; left: -9999px; }
+    
+    .custom-table tr {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        margin-bottom: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+    }
+    
+    .custom-table td {
+        border: none;
+        border-bottom: 1px dashed var(--border);
+        padding: 10px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        text-align: left;
+    }
+    .custom-table td:last-child { border-bottom: none; }
+    
+    .custom-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 12px;
+        width: 40%;
+        text-align: right;
+        margin-left: 10px;
+    }
+    
+    .custom-table td:first-child {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+        margin-bottom: 12px;
+        justify-content: flex-start;
+    }
+    .custom-table td:first-child::before { display: none; }
+    
+    .custom-table td:last-child {
+        justify-content: flex-start;
+        padding-top: 16px;
+    }
+}
