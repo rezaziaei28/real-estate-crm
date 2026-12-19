@@ -1,213 +1,132 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>گزارش‌ها | MalekFlow</title>
-    <link rel="stylesheet" href="static/css/style.css">
-    <link rel="stylesheet" href="static/css/reports.css">
-</head>
-<body data-page="reports">
-    <div class="app-shell">
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark">M</div>
-                <div class="brand-text">
-                    <h1>MalekFlow</h1>
-                    <p>مدیریت املاک</p>
-                </div>
-                <button class="sidebar-close" id="sidebarClose">×</button>
-            </div>
-            <div class="nav-section">
-                <div class="nav-label">فضای کاری</div>
-                <a href="index.html" class="nav-link"><span class="nav-icon">⌂</span><span>داشبورد</span></a>
-                <a href="properties.html" class="nav-link"><span class="nav-icon">▤</span><span>فایل‌های ملکی</span></a>
-                <a href="customers.html" class="nav-link"><span class="nav-icon">♧</span><span>مشتریان</span></a>
-                <a href="matching.html" class="nav-link"><span class="nav-icon">⌘</span><span>تطبیق هوشمند</span></a>
-                <a href="visits.html" class="nav-link"><span class="nav-icon">▦</span><span>قرارهای بازدید</span></a>
-                <a href="cooperation.html" class="nav-link"><span class="nav-icon">⇄</span><span>شبکه همکاری</span></a>
-                <a href="reports.html" class="nav-link active"><span class="nav-icon">▥</span><span>گزارش‌ها</span></a>
-                <a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span><span>تنظیمات</span></a>
-            </div>
-        </aside>
+{% extends 'base.html' %}
+{% load static %}
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Topbar -->
-            <div class="topbar">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                    <h1 class="page-title">گزارش‌ها</h1>
-                </div>
-                <div class="topbar-actions">
-                    <button class="theme-toggle-btn" id="themeToggle" title="تغییر تم">
-                        <svg id="themeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
-                    </button>
-                </div>
-            </div>
+{% block title %}گزارش‌ها | MalekFlow{% endblock %}
+{% block page_name %}reports{% endblock %}
+{% block page_title %}گزارش‌ها{% endblock %}
 
-            <!-- Header -->
-            <div class="page-header-row">
-                <p>مروری بر عملکرد و روند فعالیت‌های دفتر.</p>
-                <a href="#" class="btn-export">↓ دریافت گزارش</a>
-            </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/reports.css' %}">
+{% endblock %}
 
-            <!-- Stats Grid -->
-            <div class="reports-stats-grid">
-                <div class="report-stat-card">
-                    <div class="report-stat-info">
-                        <h3>ارزش فایل‌های فروش</h3>
-                        <div class="value">۲۸۶ <small>میلیارد تومان</small></div>
-                    </div>
-                    <div class="report-stat-icon">◈</div>
-                </div>
-                <div class="report-stat-card">
-                    <div class="report-stat-info">
-                        <h3>فایل‌های ثبت شده</h3>
-                        <div class="value">۴۲ <small>فایل</small></div>
-                    </div>
-                    <div class="report-stat-icon">▤</div>
-                </div>
-                <div class="report-stat-card">
-                    <div class="report-stat-info">
-                        <h3>نرخ تبدیل بازدید</h3>
-                        <div class="value">۲۸٪</div>
-                    </div>
-                    <div class="report-stat-icon">📈</div>
-                </div>
-                <div class="report-stat-card">
-                    <div class="report-stat-info">
-                        <h3>مشتریان جدید</h3>
-                        <div class="value">۱۹ <small>نفر</small></div>
-                    </div>
-                    <div class="report-stat-icon">♧</div>
-                </div>
-            </div>
+{% block content %}
+<!-- Header -->
+<div class="page-header-row">
+    <p>مروری بر عملکرد و روند فعالیت‌های دفتر.</p>
+    <a href="#" class="btn-export">↓ دریافت گزارش</a>
+</div>
 
-            <!-- Chart 1: Registered Properties (Line Chart) -->
-            <div class="report-panel">
-                <div class="report-panel-header">
-                    <div>
-                        <h2>تعداد فایل‌های ثبت‌شده در هر ماه</h2>
-                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">روند ثبت فایل‌های ملکی توسط مشاورین</p>
-                    </div>
-                    <select class="custom-select">
-                        <option>۶ ماه اخیر</option>
-                        <option>۱ سال اخیر</option>
-                    </select>
-                </div>
-                <div class="chart-line-wrapper">
-                    <!-- Background Grid Lines -->
-                    <div class="grid-lines">
-                        <div></div><div></div><div></div><div></div>
-                    </div>
-                    
-                    <!-- SVG Line Chart -->
-                    <svg viewBox="0 0 600 220" preserveAspectRatio="none" class="line-chart-svg">
-                        <defs>
-                            <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="var(--accent)" />
-                                <stop offset="100%" stop-color="var(--pink)" />
-                            </linearGradient>
-                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3" />
-                                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-                            </linearGradient>
-                        </defs>
-                        <path d="M 50,30 L 150,70 L 250,50 L 350,100 L 450,80 L 550,130 L 550,200 L 50,200 Z" fill="url(#areaGrad2)" />
-                        <path d="M 50,30 L 150,70 L 250,50 L 350,100 L 450,80 L 550,130" fill="none" stroke="url(#lineGrad2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-
-                        <circle cx="550" cy="130" r="6" fill="var(--accent)" />
-                        <text x="550" y="115" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۵۲</text>
-
-                        <circle cx="450" cy="80" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="450" y="65" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۴۰</text>
-
-                        <circle cx="350" cy="100" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="350" y="85" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۴۵</text>
-
-                        <circle cx="250" cy="50" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="250" y="35" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۳۰</text>
-
-                        <circle cx="150" cy="70" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="150" y="55" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۳۵</text>
-
-                        <circle cx="50" cy="30" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="50" y="15" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۲۵</text>
-
-                        <text x="550" y="215" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="bold" font-family="Vazirmatn">آبان</text>
-                        <text x="450" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">مهر</text>
-                        <text x="350" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">شهریور</text>
-                        <text x="250" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">مرداد</text>
-                        <text x="150" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">تیر</text>
-                        <text x="50" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">خرداد</text>
-                    </svg>
-                </div>
-            </div>
-
-            <!-- Chart 2: Visits -->
-            <div class="report-panel" style="margin-top: 24px;">
-                <div class="report-panel-header">
-                    <div>
-                        <h2>تعداد بازدیدهای انجام‌شده در هر ماه</h2>
-                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">روند بازدیدهای ملکی توسط مشاورین</p>
-                    </div>
-                    <select class="custom-select">
-                        <option>۶ ماه اخیر</option>
-                        <option>۱ سال اخیر</option>
-                    </select>
-                </div>
-                <div class="chart-line-wrapper">
-                    <div class="grid-lines">
-                        <div></div><div></div><div></div><div></div>
-                    </div>
-                    
-                    <svg viewBox="0 0 600 220" preserveAspectRatio="none" class="line-chart-svg">
-                        <defs>
-                            <linearGradient id="lineGrad2" x1="0" y1="0" x2="1" y2="0">
-                                <stop offset="0%" stop-color="var(--accent)" />
-                                <stop offset="100%" stop-color="var(--pink)" />
-                            </linearGradient>
-                            <linearGradient id="areaGrad2" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3" />
-                                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-                            </linearGradient>
-                        </defs>
-
-                        <path d="M 50,30 L 150,70 L 250,50 L 350,100 L 450,80 L 550,130 L 550,200 L 50,200 Z" fill="url(#areaGrad2)" />
-                        <path d="M 50,30 L 150,70 L 250,50 L 350,100 L 450,80 L 550,130" fill="none" stroke="url(#lineGrad2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-
-                        <circle cx="550" cy="130" r="6" fill="var(--accent)" />
-                        <text x="550" y="115" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۵۲</text>
-
-                        <circle cx="450" cy="80" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="450" y="65" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۴۰</text>
-
-                        <circle cx="350" cy="100" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="350" y="85" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۴۵</text>
-
-                        <circle cx="250" cy="50" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="250" y="35" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۳۰</text>
-
-                        <circle cx="150" cy="70" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="150" y="55" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۳۵</text>
-
-                        <circle cx="50" cy="30" r="5" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="3" />
-                        <text x="50" y="15" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="bold">۲۵</text>
-
-                        <text x="550" y="215" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="bold" font-family="Vazirmatn">آبان</text>
-                        <text x="450" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">مهر</text>
-                        <text x="350" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">شهریور</text>
-                        <text x="250" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">مرداد</text>
-                        <text x="150" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">تیر</text>
-                        <text x="50" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">خرداد</text>
-                    </svg>
-                </div>
-            </div>
-
-        </main>
+<!-- Stats Grid -->
+<div class="reports-stats-grid">
+    <div class="report-stat-card">
+        <div class="report-stat-info">
+            <h3>ارزش فایل‌های فروش</h3>
+            <div class="value" id="stat-properties-value">-</div>
+        </div>
+        <div class="report-stat-icon">◈</div>
     </div>
-    <script src="static/js/app.js"></script>
-</body>
-</html>
+    <div class="report-stat-card">
+        <div class="report-stat-info">
+            <h3>فایل‌های ثبت شده</h3>
+            <div class="value" id="stat-properties">-</div>
+        </div>
+        <div class="report-stat-icon">▤</div>
+    </div>
+    <div class="report-stat-card">
+        <div class="report-stat-info">
+            <h3>مشتریان</h3>
+            <div class="value" id="stat-customers">-</div>
+        </div>
+        <div class="report-stat-icon">♧</div>
+    </div>
+    <div class="report-stat-card">
+        <div class="report-stat-info">
+            <h3>بازدیدها</h3>
+            <div class="value" id="stat-visits">-</div>
+        </div>
+        <div class="report-stat-icon">▦</div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="report-panel">
+    <div class="report-panel-header">
+        <div>
+            <h2>تعداد فایل‌های ثبت‌شده در هر ماه</h2>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">روند ثبت فایل‌های ملکی توسط مشاورین</p>
+        </div>
+    </div>
+    <div class="chart-line-wrapper" id="propertiesChart">
+        <p style="color: var(--text-muted); text-align: center; padding: 40px;">در حال بارگذاری...</p>
+    </div>
+</div>
+
+<div class="report-panel" style="margin-top: 24px;">
+    <div class="report-panel-header">
+        <div>
+            <h2>تعداد بازدیدهای انجام‌شده در هر ماه</h2>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">روند بازدیدهای ملکی توسط مشاورین</p>
+        </div>
+    </div>
+    <div class="chart-line-wrapper" id="visitsChart">
+        <p style="color: var(--text-muted); text-align: center; padding: 40px;">در حال بارگذاری...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const res = await fetch('/reports/api/v1/stats/', { credentials: 'include' });
+        if (!res.ok) return;
+
+        const data = await res.json();
+        
+        document.getElementById('stat-properties').textContent = data.total_properties;
+        document.getElementById('stat-customers').textContent = data.total_customers;
+        document.getElementById('stat-visits').textContent = data.total_visits;
+
+        renderChart('propertiesChart', data.properties_by_month);
+        renderChart('visitsChart', data.visits_by_month);
+    } catch (e) {
+        console.error(e);
+    }
+
+    function renderChart(containerId, monthlyData) {
+        const container = document.getElementById(containerId);
+        
+        if (!monthlyData || monthlyData.length === 0) {
+            container.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px;">داده‌ای برای نمایش وجود ندارد.</p>';
+            return;
+        }
+
+        const maxCount = Math.max(...monthlyData.map(d => d.count));
+        
+        container.innerHTML = `
+            <div class="grid-lines"><div></div><div></div><div></div><div></div></div>
+            <svg viewBox="0 0 600 220" preserveAspectRatio="none" class="line-chart-svg">
+                <defs>
+                    <linearGradient id="lineGrad-${containerId}" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="var(--accent)" />
+                        <stop offset="100%" stop-color="var(--pink)" />
+                    </linearGradient>
+                    <linearGradient id="areaGrad-${containerId}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.3" />
+                        <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <path d="M 50,200 L 150,150 L 250,180 L 350,100 L 450,120 L 550,50 L 550,200 L 50,200 Z" fill="url(#areaGrad-${containerId})" />
+                <path d="M 50,200 L 150,150 L 250,180 L 350,100 L 450,120 L 550,50" fill="none" stroke="url(#lineGrad-${containerId})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="50" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">ماه ۱</text>
+                <text x="150" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">ماه ۲</text>
+                <text x="250" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">ماه ۳</text>
+                <text x="350" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">ماه ۴</text>
+                <text x="450" y="215" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-family="Vazirmatn">ماه ۵</text>
+                <text x="550" y="215" text-anchor="middle" fill="var(--text-secondary)" font-size="11" font-weight="bold" font-family="Vazirmatn">ماه ۶</text>
+            </svg>
+        `;
+    }
+});
+</script>
+{% endblock %}
