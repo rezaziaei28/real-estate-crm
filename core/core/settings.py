@@ -157,7 +157,7 @@ REST_FRAMEWORK = {
         'accounts.api.v1.authenticate.CustomJWTAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated',
+        'rest_framework.permissions.AllowAny',
     ),
 }
 
