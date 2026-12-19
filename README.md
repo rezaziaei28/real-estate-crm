@@ -36,6 +36,9 @@ After OTP verification, new agents needed to complete their profile (first name,
 ### 5. API Authentication with JWT Cookies
 When I connected the dashboard to the API using `fetch`, I got a `401 Unauthorized` error even though I was logged in. The problem was that DRF's default JWT authentication only reads the token from the `Authorization` header, not from cookies. Since I stored tokens in HttpOnly cookies for security, I created a custom authentication class (`CustomJWTAuthentication`) that reads the token from the `access_token` cookie. I also added a middleware (`JWTAuthenticationMiddleware`) to populate `request.user` for regular Django views. After creating the `authenticate.py` file and updating `DEFAULT_AUTHENTICATION_CLASSES` in settings, the API calls worked.
 
+### 6. 401 Unauthorized on Public OTP Endpoints
+After setting up JWT authentication with cookies, the OTP request endpoint suddenly returned `401 Unauthorized` even though it had `permission_classes = [AllowAny]`. The problem was that DRF was still running `CustomJWTAuthentication` on the request, and when no token was present in the cookie, it returned `None`, which caused DRF to reject the request as unauthenticated before checking the permissions. I fixed it by adding `authentication_classes = []` to the public views (`RequestOTPView`, `VerifyOTPView`, `DemoOTPView`, `CompleteProfileView`) so DRF skips authentication entirely for those endpoints.
+
 ---
 
 ## Current Status
