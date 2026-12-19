@@ -15,6 +15,7 @@ from accounts.models import OTP, Profile
 class RegisterAPIView(generics.CreateAPIView):
       serializer_class = RegisterSerializer
       permission_classes = [permissions.AllowAny]
+      authentication_classes = [] 
 
       def create(self, request, *args, **kwargs):
             serializer = self.get_serializer(data=request.data)
@@ -27,9 +28,10 @@ class RegisterAPIView(generics.CreateAPIView):
 
 class LoginView(TokenObtainPairView):
       serializer_class = CustomTokenObtainPairSerializer
-
+      authentication_classes = [] 
 class RequestOTPView(APIView):
       permission_classes = [AllowAny]
+      authentication_classes = [] 
 
       def post(self, request):
             serializer = RequestOTPSerializer(data=request.data)
@@ -39,6 +41,7 @@ class RequestOTPView(APIView):
 
 class VerifyOTPView(APIView):
       permission_classes = [AllowAny]
+      authentication_classes = [] 
 
       def post(self, request):
             serializer = VerifyOTPSerializer(data=request.data)
@@ -82,6 +85,7 @@ class VerifyOTPView(APIView):
 
 class DemoOTPView(APIView):
       permission_classes = [AllowAny]
+      authentication_classes = [] 
 
       def post(self, request):
             phone_number = request.data.get('phone_number')
@@ -97,6 +101,7 @@ class DemoOTPView(APIView):
 
 class CompleteProfileView(APIView):
       permission_classes = [AllowAny]
+      authentication_classes = [] 
 
       def post(self, request):
             phone_number = request.data.get('phone_number')
@@ -126,3 +131,4 @@ class CompleteProfileView(APIView):
             response.set_cookie('access_token', access_token, httponly=True, samesite='Lax')
             response.set_cookie('refresh_token', str(refresh), httponly=True, samesite='Lax')
             return response
+      
