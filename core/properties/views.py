@@ -12,3 +12,7 @@ class IndexView(LoginRequiredMixin, TemplateView):
 class PropertyListView(LoginRequiredMixin, TemplateView):
     template_name = 'properties/properties.html'
     login_url = 'accounts:login_page'
+
+class PropertyFormView(LoginRequiredMixin, TemplateView):
+    template_name = 'properties/property_form.html'
+    login_url = 'accounts:login_page'
