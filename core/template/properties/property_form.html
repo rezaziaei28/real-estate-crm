@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}افزودن فایل | MalekFlow{% endblock %}
+{% block page_name %}properties{% endblock %}
+{% block page_title %}افزودن فایل ملکی{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/properties.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header-row">
+    <p>اطلاعات ملک را وارد کنید تا فایل جدید ثبت شود.</p>
+    <a href="{% url 'properties:property_list' %}" class="btn-add-property">← بازگشت به لیست</a>
+</div>
+
+<div class="panel" style="max-width: 800px; margin: 0 auto;">
+    <form id="propertyForm">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>عنوان فایل</label>
+                <input type="text" id="title" placeholder="مثلاً آپارتمان مدرن نیاوران" required>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع معامله</label>
+                <select id="dealType" class="custom-select" style="width: 100%;">
+                    <option value="sale">فروش</option>
+                    <option value="rent">اجاره</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع ملک</label>
+                <select id="propertyType" class="custom-select" style="width: 100%;">
+                    <option value="apartment">آپارتمان</option>
+                    <option value="villa">ویلا</option>
+                    <option value="commercial">تجاری</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>متراژ (متر مربع)</label>
+                <input type="number" id="area" placeholder="مثلاً ۱۲۵" required>
+            </div>
+            
+            <div class="form-group">
+                <label>تعداد خواب</label>
+                <input type="number" id="rooms" placeholder="مثلاً ۳" value="0">
+            </div>
+            
+            <div class="form-group">
+                <label>طبقه</label>
+                <input type="number" id="floor" placeholder="مثلاً ۴" value="0">
+            </div>
+            
+            <div class="form-group">
+                <label>قیمت (تومان)</label>
+                <input type="number" id="price" placeholder="مثلاً ۱۲۸۰۰۰۰۰۰۰۰" required>
+            </div>
+            
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label>آدرس</label>
+                <input type="text" id="address" placeholder="مثلاً تهران، نیاوران" required>
+            </div>
+            
+            <div class="form-group" style="grid-column: 1 / -1;">
+                <label>توضیحات</label>
+                <textarea id="description" rows="4" placeholder="توضیحات ملک..." style="width: 100%; padding: 12px; border-radius: var(--radius-md); background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); font-family: inherit;"></textarea>
+            </div>
+        </div>
+        
+        <div id="formError" class="error-text" style="display: none; margin-top: 12px;"></div>
+        
+        <button type="submit" class="btn-add-property" style="margin-top: 20px; width: 100%; justify-content: center;">ثبت فایل</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('propertyForm');
+    const errorText = document.getElementById('formError');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorText.style.display = 'none';
+
+        const data = {
+            title: document.getElementById('title').value.trim(),
+            deal_type: document.getElementById('dealType').value,
+            property_type: document.getElementById('propertyType').value,
+            area: parseInt(document.getElementById('area').value),
+            rooms: parseInt(document.getElementById('rooms').value) || 0,
+            floor: parseInt(document.getElementById('floor').value) || 0,
+            price: parseFloat(document.getElementById('price').value),
+            address: document.getElementById('address').value.trim(),
+            description: document.getElementById('description').value.trim(),
+        };
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.textContent = 'در حال ثبت...';
+        submitBtn.disabled = true;
+
+        try {
+            const res = await fetch('/api/v1/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify(data)
+            });
+
+            if (res.ok) {
+                window.location.href = "{% url 'properties:property_list' %}";
+            } else {
+                const err = await res.json();
+                errorText.textContent = 'خطا در ثبت فایل. اطلاعات را بررسی کنید.';
+                errorText.style.display = 'block';
+                submitBtn.textContent = 'ثبت فایل';
+                submitBtn.disabled = false;
+            }
+        } catch (err) {
+            errorText.textContent = 'خطا در ارتباط با سرور.';
+            errorText.style.display = 'block';
+            submitBtn.textContent = 'ثبت فایل';
+            submitBtn.disabled = false;
+        }
+    });
+});
+</script>
+{% endblock %}
