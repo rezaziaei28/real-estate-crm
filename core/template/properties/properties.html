@@ -13,7 +13,7 @@
 <!-- Header -->
 <div class="page-header-row">
     <p>همه فایل‌های دفتر را مدیریت و به‌روز کن.</p>
-    <button class="btn-add-property" id="addPropertyBtn">＋ افزودن فایل</button>
+    <a href="{% url 'properties:property_add' %}" class="btn-add-property" id="addPropertyBtn">＋ افزودن فایل</a>
 </div>
 
 <!-- Toolbar -->
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add property button (placeholder)
     document.getElementById('addPropertyBtn').addEventListener('click', () => {
-        alert('Form for adding property will be added soon');
+        window.location.href = "{% url 'properties:property_add' %}";
     });
 });
 </script>
