@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        errorText.style.display = 'none';
+        errorText.classList.remove('show');
 
         const data = {
             title: document.getElementById('title').value.trim(),
