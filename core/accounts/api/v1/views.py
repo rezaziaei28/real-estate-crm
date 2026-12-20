@@ -131,4 +131,25 @@ class CompleteProfileView(APIView):
             response.set_cookie('access_token', access_token, httponly=True, samesite='Lax')
             response.set_cookie('refresh_token', str(refresh), httponly=True, samesite='Lax')
             return response
-      
+
+class ProfileView(APIView):
+      permission_classes = [IsAuthenticated]
+
+      def get(self, request):
+            profile = request.user.profile
+            return Response({
+                  'phone_number': request.user.phone_number,
+                  'first_name': profile.first_name,
+                  'last_name': profile.last_name,
+                  'national_id': profile.national_id,
+                  'license_number': profile.license_number,
+            })
+
+      def put(self, request):
+            profile = request.user.profile
+            profile.first_name = request.data.get('first_name', profile.first_name)
+            profile.last_name = request.data.get('last_name', profile.last_name)
+            profile.national_id = request.data.get('national_id', profile.national_id)
+            profile.license_number = request.data.get('license_number', profile.license_number)
+            profile.save()
+            return Response({'message': 'Profile updated successfully'}) 
