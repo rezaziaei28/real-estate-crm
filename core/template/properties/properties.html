@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             grid.innerHTML = items.map(prop => `
                 <div class="property-card">
-                    <div class="property-image" style="background-image: url('${prop.images && prop.images.length > 0 ? prop.images[0].image : ''}');">
+                    <div class="property-image" style="background-image: url('${prop.images && prop.images.length > 0 ? (prop.images[0].image.startsWith('http') ? prop.images[0].image : window.location.origin + prop.images[0].image) : ''}');">
                         <span class="property-badge ${prop.deal_type === 'sale' ? 'badge-sale' : 'badge-rent'}">${prop.deal_type === 'sale' ? 'فروش' : 'اجاره'}</span>
                     </div>
                     <div class="property-info">
