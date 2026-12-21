@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             } else {
                 container.innerHTML = items.slice(0, 3).map(prop => `
                     <div class="list-item">
-                        <div class="thumb-box"></div>
+                        <div class="thumb-box" style="background-image: url('${prop.images && prop.images.length > 0 ? prop.images[0].image : ''}'); background-size: cover; background-position: center;"></div>
                         <div class="item-info">
                             <div class="item-title">${prop.title}</div>
                             <div class="item-sub">${prop.area} متر · ${prop.rooms} خواب</div>
