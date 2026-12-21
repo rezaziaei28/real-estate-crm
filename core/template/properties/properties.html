@@ -87,7 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>♧ ${prop.rooms} خواب</span>
                             <span>⌂ طبقه ${prop.floor}</span>
                         </div>
-                        <a href="#" class="property-view-btn" data-id="${prop.id}">مشاهده ملک ←</a>
+                        <div class="property-actions">
+                            <a href="#" class="property-view-btn" data-id="${prop.id}">مشاهده ملک ←</a>
+                            <a href="/add/?edit=${prop.id}" class="property-edit-btn">✎ ویرایش</a>
+                        </div>
                     </div>
                 </div>
             `).join('');
