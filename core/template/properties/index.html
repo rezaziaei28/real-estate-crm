@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Stats: Properties ---
     try {
-        const res = await fetch('/api/v1/properties/', { credentials: 'include' });
+        const res = await fetch('/api/v1/', { credentials: 'include' });
         if (res.ok) {
             const data = await res.json();
             document.getElementById('stat-properties').textContent = data.count || (Array.isArray(data) ? data.length : 0);
@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Stats: Customers ---
     try {
-        const res = await fetch('/api/v1/customers/', { credentials: 'include' });
+        const res = await fetch('/customers/api/v1/', { credentials: 'include' });
         if (res.ok) {
             const data = await res.json();
             document.getElementById('stat-customers').textContent = data.count || (Array.isArray(data) ? data.length : 0);
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Stats: Visits ---
     try {
-        const res = await fetch('/api/v1/visits/', { credentials: 'include' });
+        const res = await fetch('/visits/api/v1/', { credentials: 'include' });
         if (res.ok) {
             const data = await res.json();
             document.getElementById('stat-visits').textContent = data.count || (Array.isArray(data) ? data.length : 0);
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Recent Properties ---
     try {
-        const res = await fetch('/api/v1/properties/?ordering=-created_at&limit=3', { credentials: 'include' });
+        const res = await fetch('/api/v1/?limit=3', { credentials: 'include' });
         if (res.ok) {
             const data = await res.json();
             const items = Array.isArray(data) ? data : data.results || [];
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- Upcoming Visits ---
     try {
-        const res = await fetch('/api/v1/visits/?ordering=-visit_date&limit=3', { credentials: 'include' });
+        const res = await fetch('/visits/api/v1/?limit=3', { credentials: 'include' });
         if (res.ok) {
             const data = await res.json();
             const items = Array.isArray(data) ? data : data.results || [];
