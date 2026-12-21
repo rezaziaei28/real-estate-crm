@@ -4,7 +4,7 @@ from properties.models import Property, PropertyImage
 
 
 class PropertyImageSerializer(serializers.ModelSerializer):
-
+      image = serializers.ImageField(use_url=True)
       class Meta:
             model = PropertyImage
             fields = ('id', 'image', 'is_main')
@@ -25,4 +25,16 @@ class PropertySerializer(serializers.ModelSerializer):
 
       def create(self, validated_data):
             validated_data['agent'] = self.context['request'].user
-            return super().create(validated_data)
+            property_obj = super().create(validated_data)
+
+            # Handle uploaded images
+            images = self.context['request'].FILES.getlist('images')
+            for index, image in enumerate(images):
+                  PropertyImage.objects.create(
+                  property=property_obj,
+                  image=image,
+                  is_main=(index == 0)
+                  )
+
+            return property_obj
+      
