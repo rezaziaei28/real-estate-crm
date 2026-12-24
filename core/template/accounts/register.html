@@ -52,61 +52,6 @@
 
         </div>
     </main>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('registerForm');
-            const errorText = document.getElementById('authError');
-            const submitBtn = document.getElementById('authSubmit');
-
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                errorText.textContent = '';
-
-                const firstName = document.getElementById('firstName').value.trim();
-                const lastName = document.getElementById('lastName').value.trim();
-                const nationalId = document.getElementById('nationalId').value.trim();
-                const licenseNumber = document.getElementById('licenseNumber').value.trim();
-
-                if (!firstName || !lastName) {
-                    errorText.textContent = 'نام و نام خانوادگی الزامی است';
-                    return;
-                }
-
-                submitBtn.textContent = 'در حال ذخیره...';
-
-                try {
-                    const phone = sessionStorage.getItem('otp_phone');
-                    if (!phone) {
-                        errorText.textContent = 'Phone number is missing. Please login again.';
-                        return;
-                    }
-
-                    const res = await fetch('/accounts/api/v1/profile/complete/', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({
-                            phone_number: phone,
-                            first_name: firstName,
-                            last_name: lastName,
-                            national_id: nationalId,
-                            license_number: licenseNumber
-                        })
-                    });
-
-                    if (res.ok) {
-                        window.location.href = '/';
-                    } else {
-                        errorText.textContent = 'خطا در ذخیره اطلاعات';
-                    }
-                } catch (err) {
-                    errorText.textContent = 'خطا در ارتباط با سرور';
-                } finally {
-                    submitBtn.textContent = 'ثبت اطلاعات و ادامه';
-                }
-            });
-        });
-    </script>
+    <script src="{% static 'js/register.js' %}"></script>
 </body>
 </html>
