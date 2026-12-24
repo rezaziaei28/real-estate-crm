@@ -7,3 +7,6 @@ class CustomerListView(LoginRequiredMixin, TemplateView):
     template_name = 'customers/customers.html'
     login_url = 'accounts:login_page'
 
+class CustomerFormView(LoginRequiredMixin, TemplateView):
+    template_name = 'customers/customer_form.html'
+    login_url = 'accounts:login_page'
