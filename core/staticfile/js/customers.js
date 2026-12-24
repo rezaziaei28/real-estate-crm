@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td data-label="وضعیت"><span class="badge badge-${c.status}">${statusLabels[c.status] || c.status}</span></td>
                         <td data-label="عملیات">
                               <div class="action-buttons">
-                              <a href="/add/?edit=${c.id}" class="action-btn edit-btn" title="ویرایش">✎</a>
+                              <a href="/customers/add/?edit=${c.id}" class="action-btn edit-btn" title="ویرایش">✎</a>
                               <a href="#" class="action-btn delete-btn" data-id="${c.id}" title="حذف">×</a>
                               </div>
                         </td>
