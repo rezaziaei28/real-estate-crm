@@ -53,20 +53,27 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td data-label="منطقه مورد نظر">${c.preferred_area || '—'}</td>
                         <td data-label="آخرین پیگیری">${new Date(c.last_followup).toLocaleDateString('fa-IR')}</td>
                         <td data-label="وضعیت"><span class="badge badge-${c.status}">${statusLabels[c.status] || c.status}</span></td>
-                        tbody.querySelectorAll('.delete-btn').forEach(btn => {
-                              btn.addEventListener('click', async (e) => {
-                                    e.preventDefault();
-                                    if (!confirm('آیا از حذف این مشتری مطمئن هستید؟')) return;
-                                    const id = btn.dataset.id;
-                                    const res = await fetch(`/customers/api/v1/${id}/`, {
-                                          method: 'DELETE',
-                                          credentials: 'include'
-                                    });
-                                    if (res.ok) loadCustomers();
-                              });
-                        });
+                        <td data-label="عملیات">
+                              <div class="action-buttons">
+                              <a href="/add/?edit=${c.id}" class="action-btn edit-btn" title="ویرایش">✎</a>
+                              <a href="#" class="action-btn delete-btn" data-id="${c.id}" title="حذف">×</a>
+                              </div>
+                        </td>
                   </tr>
                   `).join('');
+
+                  tbody.querySelectorAll('.delete-btn').forEach(btn => {
+                  btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        if (!confirm('آیا از حذف این مشتری مطمئن هستید؟')) return;
+                        const id = btn.dataset.id;
+                        const res = await fetch(`/customers/api/v1/${id}/`, {
+                              method: 'DELETE',
+                              credentials: 'include'
+                        });
+                        if (res.ok) loadCustomers();
+                  });
+                  });
             } catch (err) {
                   tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در ارتباط با سرور</td></tr>';
             }
