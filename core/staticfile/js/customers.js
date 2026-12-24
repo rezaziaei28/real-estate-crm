@@ -53,12 +53,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td data-label="منطقه مورد نظر">${c.preferred_area || '—'}</td>
                         <td data-label="آخرین پیگیری">${new Date(c.last_followup).toLocaleDateString('fa-IR')}</td>
                         <td data-label="وضعیت"><span class="badge badge-${c.status}">${statusLabels[c.status] || c.status}</span></td>
-                        <td data-label="عملیات">
-                              <div class="action-buttons">
-                              <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                              <a href="#" class="action-btn delete-btn" title="حذف">×</a>
-                              </div>
-                        </td>
+                        tbody.querySelectorAll('.delete-btn').forEach(btn => {
+                              btn.addEventListener('click', async (e) => {
+                                    e.preventDefault();
+                                    if (!confirm('آیا از حذف این مشتری مطمئن هستید؟')) return;
+                                    const id = btn.dataset.id;
+                                    const res = await fetch(`/customers/api/v1/${id}/`, {
+                                          method: 'DELETE',
+                                          credentials: 'include'
+                                    });
+                                    if (res.ok) loadCustomers();
+                              });
+                        });
                   </tr>
                   `).join('');
             } catch (err) {
@@ -77,6 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
       statusFilter.addEventListener('change', loadCustomers);
 
       document.getElementById('addCustomerBtn').addEventListener('click', () => {
-            alert('Form for adding customer will be added soon');
+            window.location.href = '/add/';
       });
 });
