@@ -22,19 +22,34 @@
     <form id="visitForm">
         <div class="property-form-grid">
             <div class="property-form-group">
-                <label>مشتری</label>
-                <select id="customerId" required>
-                    <option value="">انتخاب مشتری</option>
-                </select>
-            </div>
+            <label>مشتری</label>
+                  <div class="searchable-dropdown" id="customerDropdown">
+                        <button type="button" class="dropdown-trigger" id="customerTrigger">
+                              <span id="customerLabel">انتخاب مشتری...</span>
+                              <span class="dropdown-arrow">▾</span>
+                        </button>
+                        <div class="dropdown-menu" id="customerMenu">
+                              <input type="text" class="dropdown-search" id="customerSearch" placeholder="جستجوی نام مشتری...">
+                              <ul class="dropdown-list" id="customerList"></ul>
+                        </div>
+                        <input type="hidden" id="customerId" name="customer" required>
+                  </div>
+                  </div>
 
-            <div class="property-form-group">
-                <label>ملک</label>
-                <select id="propertyId" required>
-                    <option value="">انتخاب ملک</option>
-                </select>
-            </div>
-
+                  <div class="property-form-group">
+                  <label>ملک</label>
+                  <div class="searchable-dropdown" id="propertyDropdown">
+                        <button type="button" class="dropdown-trigger" id="propertyTrigger">
+                              <span id="propertyLabel">انتخاب ملک...</span>
+                              <span class="dropdown-arrow">▾</span>
+                        </button>
+                        <div class="dropdown-menu" id="propertyMenu">
+                              <input type="text" class="dropdown-search" id="propertySearch" placeholder="جستجوی نام ملک...">
+                              <ul class="dropdown-list" id="propertyList"></ul>
+                        </div>
+                        <input type="hidden" id="propertyId" name="property" required>
+                  </div>
+                  </div>
             <div class="property-form-group">
                 <label>تاریخ بازدید</label>
                 <input type="date" id="visitDate" required>
