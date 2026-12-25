@@ -85,8 +85,4 @@ document.addEventListener('DOMContentLoaded', () => {
                   loadVisits();
             });
       });
-
-      document.getElementById('addVisitBtn').addEventListener('click', () => {
-            alert('Form for adding visit will be added soon');
-      });
 });
