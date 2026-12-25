@@ -39,6 +39,9 @@ When I connected the dashboard to the API using `fetch`, I got a `401 Unauthoriz
 ### 6. 401 Unauthorized on Public OTP Endpoints
 After setting up JWT authentication with cookies, the OTP request endpoint suddenly returned `401 Unauthorized` even though it had `permission_classes = [AllowAny]`. The problem was that DRF was still running `CustomJWTAuthentication` on the request, and when no token was present in the cookie, it returned `None`, which caused DRF to reject the request as unauthenticated before checking the permissions. I fixed it by adding `authentication_classes = []` to the public views (`RequestOTPView`, `VerifyOTPView`, `DemoOTPView`, `CompleteProfileView`) so DRF skips authentication entirely for those endpoints.
 
+### 7. Customer Dropdown Showing Property Data in Visit Form
+When I built the visit form with two searchable dropdowns (customer and property), the customer dropdown kept showing "Customer #5" instead of the actual customer name. The API response was correct and contained `first_name` and `last_name`, but the dropdown was rendering property objects instead. The problem was that `customerDropdown.setItems()` was being called twice — once with customers and once with properties — and the second call overwrote the first. I fixed it by adding a `locked` flag inside `setupDropdown` so each dropdown only accepts `setItems` once, and added a fallback to show `Customer #id` when the name is empty.
+
 ---
 
 ## Current Status
