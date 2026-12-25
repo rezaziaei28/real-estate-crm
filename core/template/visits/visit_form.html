@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}افزودن بازدید | MalekFlow{% endblock %}
+{% block page_name %}visits{% endblock %}
+{% block page_title %}
+{% if request.GET.edit %}ویرایش بازدید{% else %}افزودن بازدید{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/visits.css' %}">
+<link rel="stylesheet" href="{% static 'css/property_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header-row">
+    <p>اطلاعات بازدید را وارد کنید تا ثبت شود.</p>
+    <a href="{% url 'visits:visit_list' %}" class="btn-add-visit">← بازگشت به لیست</a>
+</div>
+
+<div class="property-form-container">
+    <form id="visitForm">
+        <div class="property-form-grid">
+            <div class="property-form-group">
+                <label>مشتری</label>
+                <select id="customerId" required>
+                    <option value="">انتخاب مشتری</option>
+                </select>
+            </div>
+
+            <div class="property-form-group">
+                <label>ملک</label>
+                <select id="propertyId" required>
+                    <option value="">انتخاب ملک</option>
+                </select>
+            </div>
+
+            <div class="property-form-group">
+                <label>تاریخ بازدید</label>
+                <input type="date" id="visitDate" required>
+            </div>
+
+            <div class="property-form-group">
+                <label>ساعت بازدید</label>
+                <input type="time" id="visitTime" required>
+            </div>
+
+            <div class="property-form-group">
+                <label>وضعیت</label>
+                <select id="status">
+                    <option value="scheduled">برنامه‌ریزی شده</option>
+                    <option value="confirmed">تأیید شده</option>
+                    <option value="canceled">لغو شده</option>
+                    <option value="done">انجام شده</option>
+                </select>
+            </div>
+
+            <div class="property-form-group full-width">
+                <label>یادداشت</label>
+                <textarea id="notes" rows="4" placeholder="یادداشت..."></textarea>
+            </div>
+        </div>
+
+        <div id="formError" class="form-error"></div>
+
+        <button type="submit" class="property-form-submit">ثبت بازدید</button>
+        {% if request.GET.edit %}
+        <button type="button" class="property-delete-btn" id="deleteVisitBtn">حذف بازدید</button>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/visit_form.js' %}"></script>
+{% endblock %}
