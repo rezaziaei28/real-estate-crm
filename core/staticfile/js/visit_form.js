@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const editId = new URLSearchParams(window.location.search).get('edit');
       const deleteBtn = document.getElementById('deleteVisitBtn');
 
+      let customers = [];
+      let properties = [];
+
       function showError(message) {
             errorText.textContent = message;
             errorText.classList.add('show');
@@ -14,35 +17,102 @@ document.addEventListener('DOMContentLoaded', () => {
             errorText.classList.remove('show');
       }
 
-      // --- Load customers and properties for dropdowns ---
+      // --- Searchable Dropdown ---
+      function setupDropdown(config) {
+            const { dropdownId, triggerId, menuId, searchId, listId, labelId, hiddenId, dataKey } = config;
+            const trigger = document.getElementById(triggerId);
+            const menu = document.getElementById(menuId);
+            const search = document.getElementById(searchId);
+            const list = document.getElementById(listId);
+            const label = document.getElementById(labelId);
+            const hidden = document.getElementById(hiddenId);
+
+            let items = [];
+            let locked = false;  // prevent double setItems
+
+            function renderOptions(searchTerm = '') {
+                  const filtered = items.filter(item => {
+                        const text = dataKey(item).toLowerCase();
+                        return text.includes(searchTerm.toLowerCase());
+                  });
+
+                  if (filtered.length === 0) {
+                        list.innerHTML = '<li class="no-result">موردی یافت نشد</li>';
+                        return;
+                  }
+
+                  list.innerHTML = filtered.map(item => `
+                        <li data-id="${item.id}">${dataKey(item)}</li>
+                  `).join('');
+
+                  list.querySelectorAll('li[data-id]').forEach(li => {
+                        li.addEventListener('click', () => {
+                              const item = items.find(i => i.id == li.dataset.id);
+                              label.textContent = dataKey(item);
+                              hidden.value = li.dataset.id;
+                              menu.classList.remove('show');
+                              trigger.classList.remove('active');
+                              search.value = '';
+                        });
+                  });
+            }
+
+            trigger.addEventListener('click', () => {
+                  const isOpen = menu.classList.toggle('show');
+                  trigger.classList.toggle('active', isOpen);
+                  if (isOpen) {
+                        search.value = '';
+                        renderOptions();
+                        search.focus();
+                  }
+            });
+
+            search.addEventListener('input', () => {
+                  renderOptions(search.value);
+            });
+
+            document.addEventListener('click', (e) => {
+                  if (!document.getElementById(dropdownId).contains(e.target)) {
+                        menu.classList.remove('show');
+                        trigger.classList.remove('active');
+                  }
+            });
+
+            return {
+                  setItems: (newItems) => {
+                        if (locked) return;
+                        items = newItems;
+                        locked = true;
+                        renderOptions();
+                  },
+                  setValue: (id, text) => {
+                        hidden.value = id;
+                        label.textContent = text;
+                  }
+            };
+      }
+
+      let customerDropdown, propertyDropdown;
+
+      // --- Load customers and properties ---
       async function loadOptions() {
             try {
                   const customersRes = await fetch('/customers/api/v1/', { credentials: 'include' });
                   if (customersRes.ok) {
-                  const data = await customersRes.json();
-                  const items = Array.isArray(data) ? data : data.results || [];
-                  const select = document.getElementById('customerId');
-                  items.forEach(c => {
-                        const option = document.createElement('option');
-                        option.value = c.id;
-                        option.textContent = `${c.first_name} ${c.last_name}`;
-                        select.appendChild(option);
-                  });
+                        const data = await customersRes.json();
+                        customers = Array.isArray(data) ? data : data.results || [];
+                        customerDropdown.setItems(customers);
                   }
 
                   const propertiesRes = await fetch('/api/v1/', { credentials: 'include' });
                   if (propertiesRes.ok) {
-                  const data = await propertiesRes.json();
-                  const items = Array.isArray(data) ? data : data.results || [];
-                  const select = document.getElementById('propertyId');
-                  items.forEach(p => {
-                        const option = document.createElement('option');
-                        option.value = p.id;
-                        option.textContent = p.title;
-                        select.appendChild(option);
-                  });
+                        const data = await propertiesRes.json();
+                        properties = Array.isArray(data) ? data : data.results || [];
+                        propertyDropdown.setItems(properties);
                   }
-            } catch (e) { console.error(e); }
+            } catch (e) {
+                  console.error(e);
+            }
       }
 
       // --- Load visit data (edit mode) ---
@@ -50,16 +120,27 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!editId) return;
             try {
                   const res = await fetch(`/visits/api/v1/${editId}/`, { credentials: 'include' });
-                  if (res.ok) {
+                  if (!res.ok) return;
                   const v = await res.json();
-                  document.getElementById('customerId').value = v.customer;
-                  document.getElementById('propertyId').value = v.property;
+
                   document.getElementById('visitDate').value = v.visit_date;
                   document.getElementById('visitTime').value = v.visit_time;
                   document.getElementById('status').value = v.status;
                   document.getElementById('notes').value = v.notes || '';
+
+                  const cust = customers.find(c => c.id == v.customer);
+                  if (cust) {
+                        customerDropdown.setValue(
+                              cust.id,
+                              `${cust.first_name || ''} ${cust.last_name || ''}`.trim() || `مشتری #${cust.id}`
+                        );
                   }
-            } catch (e) { console.error(e); }
+
+                  const prop = properties.find(p => p.id == v.property);
+                  if (prop) propertyDropdown.setValue(prop.id, prop.title);
+            } catch (e) {
+                  console.error(e);
+            }
       }
 
       // --- Delete ---
@@ -67,15 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
             deleteBtn.addEventListener('click', async () => {
                   if (!confirm('آیا از حذف این بازدید مطمئن هستید؟')) return;
                   try {
-                  const res = await fetch(`/visits/api/v1/${editId}/`, {
-                        method: 'DELETE',
-                        credentials: 'include'
-                  });
-                  if (res.ok) {
-                        window.location.href = '/visits/';
-                  } else {
-                        alert('خطا در حذف بازدید.');
-                  }
+                        const res = await fetch(`/visits/api/v1/${editId}/`, {
+                              method: 'DELETE',
+                              credentials: 'include'
+                        });
+                        if (res.ok) window.location.href = '/visits/';
+                        else alert('خطا در حذف بازدید.');
                   } catch (e) { console.error(e); }
             });
       }
@@ -90,22 +168,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const visitDate = document.getElementById('visitDate').value;
             const visitTime = document.getElementById('visitTime').value;
 
-            if (!customerId) {
-                  showError('انتخاب مشتری الزامی است.');
-                  return;
-            }
-            if (!propertyId) {
-                  showError('انتخاب ملک الزامی است.');
-                  return;
-            }
-            if (!visitDate) {
-                  showError('تاریخ بازدید الزامی است.');
-                  return;
-            }
-            if (!visitTime) {
-                  showError('ساعت بازدید الزامی است.');
-                  return;
-            }
+            if (!customerId) { showError('انتخاب مشتری الزامی است.'); return; }
+            if (!propertyId) { showError('انتخاب ملک الزامی است.'); return; }
+            if (!visitDate) { showError('تاریخ بازدید الزامی است.'); return; }
+            if (!visitTime) { showError('ساعت بازدید الزامی است.'); return; }
 
             const data = {
                   customer: parseInt(customerId),
@@ -124,18 +190,18 @@ document.addEventListener('DOMContentLoaded', () => {
                   const url = editId ? `/visits/api/v1/${editId}/` : '/visits/api/v1/';
                   const method = editId ? 'PUT' : 'POST';
                   const res = await fetch(url, {
-                  method: method,
-                  headers: { 'Content-Type': 'application/json' },
-                  credentials: 'include',
-                  body: JSON.stringify(data)
+                        method: method,
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify(data)
                   });
 
                   if (res.ok) {
-                  window.location.href = '/visits/';
+                        window.location.href = '/visits/';
                   } else {
-                  showError('خطا در ثبت بازدید.');
-                  submitBtn.textContent = 'ثبت بازدید';
-                  submitBtn.disabled = false;
+                        showError('خطا در ثبت بازدید.');
+                        submitBtn.textContent = 'ثبت بازدید';
+                        submitBtn.disabled = false;
                   }
             } catch (err) {
                   showError('خطا در ارتباط با سرور.');
@@ -144,7 +210,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
       });
 
-      // Initialize
-      loadOptions();
-      loadVisitData();
+      // --- Init dropdowns ---
+      customerDropdown = setupDropdown({
+            dropdownId: 'customerDropdown',
+            triggerId: 'customerTrigger',
+            menuId: 'customerMenu',
+            searchId: 'customerSearch',
+            listId: 'customerList',
+            labelId: 'customerLabel',
+            hiddenId: 'customerId',
+            dataKey: (c) => {
+                  const name = `${c.first_name || ''} ${c.last_name || ''}`.trim();
+                  return name || `مشتری #${c.id}`;
+            }
+      });
+
+      propertyDropdown = setupDropdown({
+            dropdownId: 'propertyDropdown',
+            triggerId: 'propertyTrigger',
+            menuId: 'propertyMenu',
+            searchId: 'propertySearch',
+            listId: 'propertyList',
+            labelId: 'propertyLabel',
+            hiddenId: 'propertyId',
+            dataKey: (p) => p.title
+      });
+
+      loadOptions().then(loadVisitData);
 });
