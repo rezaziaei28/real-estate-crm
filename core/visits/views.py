@@ -7,3 +7,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 class VisitListView(LoginRequiredMixin, TemplateView):
       template_name = 'visits/visits.html'
       login_url = 'accounts:login_page'
+
+class VisitFormView(LoginRequiredMixin, TemplateView):
+    template_name = 'visits/visit_form.html'
+    login_url = 'accounts:login_page'
