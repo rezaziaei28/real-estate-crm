@@ -52,12 +52,24 @@ document.addEventListener('DOMContentLoaded', () => {
                         <td data-label="وضعیت"><span class="badge badge-${v.status}">${statusLabels[v.status] || v.status}</span></td>
                         <td data-label="عملیات">
                               <div class="action-buttons">
-                              <a href="#" class="action-btn edit-btn" title="ویرایش">✎</a>
-                              <a href="#" class="action-btn delete-btn" title="حذف">×</a>
+                                    <a href="/visits/add/?edit=${v.id}" class="action-btn edit-btn" title="ویرایش">✎</a>
+                                    <a href="#" class="action-btn delete-btn" data-id="${v.id}" title="حذف">×</a>
                               </div>
                         </td>
                   </tr>
                   `).join('');
+                  tbody.querySelectorAll('.delete-btn').forEach(btn => {
+                  btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        if (!confirm('آیا از حذف این بازدید مطمئن هستید؟')) return;
+                        const id = btn.dataset.id;
+                        const res = await fetch(`/visits/api/v1/${id}/`, {
+                              method: 'DELETE',
+                              credentials: 'include'
+                        });
+                        if (res.ok) loadVisits();
+                  });
+                  });
             } catch (err) {
                   tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px; color: var(--text-muted);">خطا در ارتباط با سرور</td></tr>';
             }
