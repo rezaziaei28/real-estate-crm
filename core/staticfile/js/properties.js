@@ -52,11 +52,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                   // Attach click handlers for view buttons
                   grid.querySelectorAll('.property-view-btn').forEach(btn => {
-                  btn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        const id = btn.dataset.id;
-                        alert('Property ID: ' + id);
-                  });
+                        btn.addEventListener('click', (e) => {
+                              e.preventDefault();
+                              const id = btn.dataset.id;
+                              window.location.href = `/detail/${id}/`;
+                        });
                   });
             } catch (err) {
                   grid.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 40px; grid-column: 1 / -1;">خطا در ارتباط با سرور</p>';
