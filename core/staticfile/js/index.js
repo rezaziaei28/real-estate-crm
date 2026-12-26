@@ -2,6 +2,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const emptyProperties = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">هنوز فایلی ثبت نشده است.</p>';
     const emptyVisits = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">هنوز بازدیدی ثبت نشده است.</p>';
 
+    const statusLabels = {
+        'scheduled': 'برنامه‌ریزی شده',
+        'confirmed': 'تأیید شده',
+        'canceled': 'لغو شده',
+        'done': 'انجام شده'
+    };
+
     // --- Stats: Properties ---
     try {
         const res = await fetch('/api/v1/', { credentials: 'include' });
@@ -72,7 +79,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <div class="item-title">${visit.property_title || 'بازدید ملک'}</div>
                             <div class="item-sub">${visit.visit_time} · ${visit.customer_name || ''}</div>
                         </div>
-                        <span class="status-badge ${visit.status === 'confirmed' ? 'today' : 'next'}">${visit.status}</span>
+                        <span class="status-badge ${visit.status === 'confirmed' ? 'today' : 'next'}">${statusLabels[visit.status] || visit.status}</span>
                     </div>
                 `).join('');
             }
