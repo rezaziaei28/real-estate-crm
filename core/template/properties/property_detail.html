@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}جزئیات ملک | MalekFlow{% endblock %}
+{% block page_name %}properties{% endblock %}
+{% block page_title %}جزئیات ملک{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/property_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="property-detail-page">
+
+    <a href="{% url 'properties:property_list' %}" class="detail-back-link">→ بازگشت به فایل‌ها</a>
+
+    <div id="propertyDetail" class="property-detail-card">
+        <p style="color: var(--text-muted); text-align: center; padding: 60px;">در حال بارگذاری...</p>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/property_detail.js' %}"></script>
+{% endblock %}
