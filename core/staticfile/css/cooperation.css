@@ -207,6 +207,19 @@
     color: var(--accent);
 }
 
+.coop-contact {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      direction: ltr;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
     .cooperation-grid {
