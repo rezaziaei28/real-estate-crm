@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ثبت فایل همکاری | MalekFlow{% endblock %}
+{% block page_name %}cooperation{% endblock %}
+{% block page_title %}ثبت فایل همکاری{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cooperation.css' %}">
+<link rel="stylesheet" href="{% static 'css/property_form.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header-row">
+    <p>ملک مورد نظر را انتخاب کن و پیام همکاری را ثبت کن.</p>
+    <a href="{% url 'cooperation:cooperation_list' %}" class="btn-add-coop">← بازگشت به لیست</a>
+</div>
+
+<div class="property-form-container">
+    <form id="cooperationForm">
+        <div class="property-form-grid">
+            <div class="property-form-group full-width">
+                <label>ملک</label>
+                <div class="searchable-dropdown" id="propertyDropdown">
+                    <button type="button" class="dropdown-trigger" id="propertyTrigger">
+                        <span id="propertyLabel">انتخاب ملک...</span>
+                        <span class="dropdown-arrow">▾</span>
+                    </button>
+                    <div class="dropdown-menu" id="propertyMenu">
+                        <input type="text" class="dropdown-search" id="propertySearch" placeholder="جستجوی نام ملک...">
+                        <ul class="dropdown-list" id="propertyList"></ul>
+                    </div>
+                    <input type="hidden" id="propertyId" name="property" required>
+                </div>
+            </div>
+
+            <div class="property-form-group full-width">
+                <label>شماره تماس</label>
+                <input type="text" id="contactPhone" placeholder="09123456789" maxlength="11" required>
+            </div>
+
+            <div class="property-form-group full-width">
+                <label>پیام</label>
+                <textarea id="message" rows="4" placeholder="توضیحات یا پیام همکاری..."></textarea>
+            </div>
+        </div>
+
+        <div id="formError" class="form-error"></div>
+
+        <button type="submit" class="property-form-submit">ثبت فایل همکاری</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cooperation_form.js' %}"></script>
+{% endblock %}
