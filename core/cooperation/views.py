@@ -7,3 +7,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 class CooperationListView(LoginRequiredMixin, TemplateView):
     template_name = 'cooperation/cooperation.html'
     login_url = 'accounts:login_page'
+
+class CooperationFormView(LoginRequiredMixin, TemplateView):
+    template_name = 'cooperation/cooperation_form.html'
+    login_url = 'accounts:login_page'
