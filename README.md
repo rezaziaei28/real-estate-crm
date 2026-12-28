@@ -44,6 +44,54 @@ When I built the visit form with two searchable dropdowns (customer and property
 
 ---
 
+## Tests
+
+Automated tests are being added for each app. Below is the list of tests written so far.
+
+### Run Tests
+
+```bash
+docker compose exec backend sh -c "python3 manage.py test"
+```
+
+### Accounts App Tests
+
+```text
+Models (User, Profile, OTP)
+- create user with phone number
+- raise error when phone number is empty
+- phone number is unique
+- create superuser
+- user __str__ returns phone number
+- profile is created automatically after user creation
+- profile default role is agent
+- profile __str__ returns phone and full name
+- OTP.generate_code creates a 6-digit code
+- OTP.generate_code deletes previous unused codes
+- OTP __str__ returns phone and code
+
+OTP Request API
+- request OTP with valid phone number
+- request OTP with invalid phone number
+- request OTP without phone number
+
+OTP Verify API
+- verify OTP creates user and sets JWT cookies
+- verify OTP marks code as used
+- verify with wrong code
+- verify with expired OTP
+- verify returns redirect to register for new users
+
+Complete Profile API
+- complete profile with valid data
+- complete profile with unknown phone number
+
+Profile API
+- get profile
+- update profile
+- profile requires authentication
+```
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
