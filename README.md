@@ -124,6 +124,19 @@ Customer API
 - customer requires authentication
 ```
 
+### Visits App Tests
+
+```text
+Models (Visit)
+- create visit
+
+Visit API
+- list only own visits
+- create visit
+- search filter
+- status filter
+- visit requires authentication
+```
 
 ## Current Status
 
