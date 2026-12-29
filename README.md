@@ -92,6 +92,22 @@ Profile API
 - profile requires authentication
 ```
 
+### Properties App Tests
+
+```text
+Models (Property, PropertyImage)
+- create property
+- property defaults
+- property image __str__
+
+Property API
+- list only own properties
+- create property
+- search filter
+- deal type filter
+- property requires authentication
+```
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
