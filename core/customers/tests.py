@@ -16,9 +16,9 @@ class CustomerModelTest(TestCase):
       def test_create_customer(self):
             customer = Customer.objects.create(
                   agent=self.user,
-                  first_name='فاطمه',
-                  last_name='بتوئی',
-                  phone_number='09963694107',
+                  first_name='علی',
+                  last_name='علیانی',
+                  phone_number='09663213221',
                   customer_type='buyer',
                   budget='8-12 Billion',
                   preferred_area='نیاوران',
@@ -46,9 +46,9 @@ class CustomerAPITest(TestCase):
 
             self.customer = Customer.objects.create(
                   agent=self.user,
-                  first_name='فاطمه',
-                  last_name='بتوئی',
-                  phone_number='09963694107',
+                  first_name='علی',
+                  last_name='علیانی',
+                  phone_number='09663213221',
                   customer_type='buyer',
             )
             self.other_customer = Customer.objects.create(
