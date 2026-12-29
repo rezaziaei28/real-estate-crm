@@ -108,6 +108,23 @@ Property API
 - property requires authentication
 ```
 
+### Customers App Tests
+
+```text
+Models (Customer)
+- create customer
+- customer defaults
+
+Customer API
+- list only own customers
+- create customer
+- search filter
+- customer type filter
+- status filter
+- customer requires authentication
+```
+
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
