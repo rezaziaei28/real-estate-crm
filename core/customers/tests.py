@@ -23,8 +23,8 @@ class CustomerModelTest(TestCase):
                   budget='8-12 Billion',
                   preferred_area='نیاوران',
             )
-            self.assertEqual(customer.first_name, 'فاطمه')
-            self.assertEqual(str(customer), 'فاطمه بتوئی')
+            self.assertEqual(customer.first_name, 'علی')
+            self.assertEqual(str(customer), 'علی علیانی')
 
       def test_customer_defaults(self):
             customer = Customer.objects.create(
@@ -53,16 +53,18 @@ class CustomerAPITest(TestCase):
             )
             self.other_customer = Customer.objects.create(
                   agent=self.other_user,
-                  first_name='علی',
-                  last_name='رضایی',
+                  first_name='حسن',
+                  last_name='احمدی',
                   phone_number='09120000000',
+                  customer_type='seller',
+                  status='pending',
             )
 
       def test_list_only_own_customers(self):
             res = self.client.get('/customers/api/v1/')
             self.assertEqual(res.status_code, status.HTTP_200_OK)
             self.assertEqual(len(res.data), 1)
-            self.assertEqual(res.data[0]['first_name'], 'فاطمه')
+            self.assertEqual(res.data[0]['first_name'], 'علی')
 
       def test_create_customer(self):
             res = self.client.post('/customers/api/v1/', {
@@ -75,7 +77,7 @@ class CustomerAPITest(TestCase):
             self.assertEqual(res.data['agent'], self.user.id)
 
       def test_search_filter(self):
-            res = self.client.get('/customers/api/v1/?search=فاطمه')
+            res = self.client.get('/customers/api/v1/?search=علیانی')
             self.assertEqual(res.status_code, status.HTTP_200_OK)
             self.assertEqual(len(res.data), 1)
 
