@@ -153,6 +153,15 @@ Cooperation API
 - cooperation requires authentication
 ```
 
+### Reports App Tests
+
+```text
+Report Stats API
+- stats returns correct counts
+- stats only returns own data
+- stats requires authentication
+```
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
