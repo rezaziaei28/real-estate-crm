@@ -90,6 +90,12 @@ Profile API
 - get profile
 - update profile
 - profile requires authentication
+
+Accounts HTML Views
+- login page loads
+- verify page loads
+- register page loads
+- settings page loads for logged in user
 ```
 
 ### Properties App Tests
