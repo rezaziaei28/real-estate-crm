@@ -138,6 +138,21 @@ Visit API
 - visit requires authentication
 ```
 
+### Cooperation App Tests
+
+```text
+Models (CooperationRequest)
+- create cooperation
+- cooperation owner is nullable
+
+Cooperation API
+- list all cooperations
+- create cooperation
+- search filter
+- status filter
+- cooperation requires authentication
+```
+
 ## Current Status
 
 The frontend is complete. I am now working on connecting it to Django, creating the database models, and building the authentication system. This is an ongoing project and I will update this file as I make progress.
