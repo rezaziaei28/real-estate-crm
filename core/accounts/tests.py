@@ -5,6 +5,8 @@ from rest_framework.test import APIClient
 from rest_framework import status
 from django.utils import timezone
 from datetime import timedelta
+from django.test import Client
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from accounts.models import Profile, OTP
 
@@ -186,3 +188,33 @@ class ProfileAPITest(TestCase):
             self.client.force_authenticate(user=None)
             res = self.client.get(self.url)
             self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
+
+class AccountsHTMLViewTest(TestCase):
+      def setUp(self):
+            self.client = Client()
+            self.user = User.objects.create_user(phone_number='09123456789', password='test123')
+            self.user.profile.first_name = 'علی'
+            self.user.profile.last_name = 'علیانی'
+            self.user.profile.save()
+
+      def test_login_page_loads(self):
+            res = self.client.get('/accounts/login/')
+            self.assertEqual(res.status_code, 200)
+            self.assertTemplateUsed(res, 'accounts/login.html')
+
+      def test_verify_page_loads(self):
+            res = self.client.get('/accounts/verify/')
+            self.assertEqual(res.status_code, 200)
+            self.assertTemplateUsed(res, 'accounts/verify.html')
+
+      def test_register_page_loads(self):
+            res = self.client.get('/accounts/register/')
+            self.assertEqual(res.status_code, 200)
+            self.assertTemplateUsed(res, 'accounts/register.html')
+
+      def test_settings_page_loads_for_logged_in_user(self):
+            refresh = RefreshToken.for_user(self.user)
+            self.client.cookies['access_token'] = str(refresh.access_token)
+            res = self.client.get('/accounts/settings/')
+            self.assertEqual(res.status_code, 200)
+            self.assertTemplateUsed(res, 'accounts/settings.html')
