@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const lastName = document.getElementById('lastName').value.trim();
             const nationalId = document.getElementById('nationalId').value.trim();
             const licenseNumber = document.getElementById('licenseNumber').value.trim();
+            const phone = sessionStorage.getItem('otp_phone');
 
             if (!firstName || !lastName) {
                   errorText.textContent = 'First name and last name are required';
@@ -21,21 +22,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                   const res = await fetch('/accounts/api/v1/profile/complete/', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  credentials: 'include',
-                  body: JSON.stringify({
-                        first_name: firstName,
-                        last_name: lastName,
-                        national_id: nationalId,
-                        license_number: licenseNumber
-                  })
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                              first_name: firstName,
+                              last_name: lastName,
+                              national_id: nationalId,
+                              license_number: licenseNumber
+                        })
                   });
 
                   if (res.ok) {
-                  window.location.href = '/';
+                        window.location.href = '/';
                   } else {
-                  errorText.textContent = 'Failed to save profile';
+                        errorText.textContent = 'Failed to save profile';
                   }
             } catch (err) {
                   errorText.textContent = 'Connection error';
