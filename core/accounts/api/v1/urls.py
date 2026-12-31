@@ -3,7 +3,8 @@ from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import (RegisterAPIView, RegisterAPIView, LoginView,
                      RequestOTPView, VerifyOTPView, DemoOTPView,
-                     CompleteProfileView, ProfileView)
+                     CompleteProfileView, ProfileView,
+                     LogoutView, DeleteAccountView)
 
 app_name = 'accounts_api_v1'
 
@@ -19,6 +20,9 @@ urlpatterns = [
       path('otp/request/', RequestOTPView.as_view(), name='otp_request'),
       path('otp/verify/', VerifyOTPView.as_view(), name='otp_verify'),
 
+      path('logout/', LogoutView.as_view(), name='logout'),
+      path('delete-account/', DeleteAccountView.as_view(), name='delete_account'),
+      
       # profile user 
       path('profile/', ProfileView.as_view(), name='profile'),
 ]
