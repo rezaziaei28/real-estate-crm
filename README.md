@@ -42,6 +42,9 @@ After setting up JWT authentication with cookies, the OTP request endpoint sudde
 ### 7. Customer Dropdown Showing Property Data in Visit Form
 When I built the visit form with two searchable dropdowns (customer and property), the customer dropdown kept showing "Customer #5" instead of the actual customer name. The API response was correct and contained `first_name` and `last_name`, but the dropdown was rendering property objects instead. The problem was that `customerDropdown.setItems()` was being called twice — once with customers and once with properties — and the second call overwrote the first. I fixed it by adding a `locked` flag inside `setupDropdown` so each dropdown only accepts `setItems` once, and added a fallback to show `Customer #id` when the name is empty.
 
+### 8. Complete Profile Failing with 400 After OTP
+When I tried to create a new account, the register page returned `400 Bad Request` on `/accounts/api/v1/profile/complete/`. The view required `phone_number` in the request body, but `register.js` was reading it from `sessionStorage`, which was empty after `verify.js` cleared it. Instead of relying on the client, I updated `CompleteProfileView` to read the user from the JWT cookie first (using the access token set during OTP verify) and fall back to `phone_number` from the body only if needed. This removed the need to pass `phone_number` from the frontend at all.
+
 ---
 
 ## Tests
