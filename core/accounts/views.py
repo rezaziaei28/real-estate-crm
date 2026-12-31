@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views.generic import TemplateView
 
 # Create your views here.
@@ -19,3 +19,12 @@ class VerifyView(TemplateView):
 
 class RegisterView(TemplateView):
     template_name = 'accounts/register.html'
+
+
+class LogoutRedirectView(TemplateView):
+      def get(self, request):
+            response = redirect('accounts:login_page')
+            response.delete_cookie('access_token')
+            response.delete_cookie('refresh_token')
+            return response
+      
