@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const phoneNumber = document.getElementById('phoneNumber');
       const licenseNumber = document.getElementById('licenseNumber');
       const form = document.getElementById('profileForm');
+      const deleteAccountBtn = document.getElementById('deleteAccountBtn');
 
       // Load profile data
       try {
@@ -49,4 +50,25 @@ document.addEventListener('DOMContentLoaded', async () => {
                   setTimeout(() => btn.textContent = 'ذخیره تغییرات', 2000);
             }
       });
+
+      if (deleteAccountBtn) {
+            deleteAccountBtn.addEventListener('click', async () => {
+                  if (!confirm('آیا از حذف حساب کاربری مطمئن هستید؟ این عمل قابل بازگشت نیست.')) return;
+
+                  try {
+                        const res = await fetch('/accounts/api/v1/delete-account/', {
+                              method: 'DELETE',
+                              credentials: 'include'
+                        });
+
+                        if (res.ok) {
+                              window.location.href = '/accounts/login/';
+                        } else {
+                              alert('خطا در حذف حساب.');
+                        }
+                  } catch (e) {
+                        alert('خطا در ارتباط با سرور.');
+                  }
+            });
+      }
 });
