@@ -99,6 +99,17 @@ Accounts HTML Views
 - verify page loads
 - register page loads
 - settings page loads for logged in user
+
+Logout API
+- logout clears cookies
+- logout without auth
+
+Delete Account API
+- delete account
+- delete account requires authentication
+
+Accounts HTML Views (continued)
+- logout redirect
 ```
 
 ### Properties App Tests
