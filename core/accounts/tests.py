@@ -219,6 +219,13 @@ class AccountsHTMLViewTest(TestCase):
             self.assertEqual(res.status_code, 200)
             self.assertTemplateUsed(res, 'accounts/settings.html')
 
+      def test_logout_redirect(self):
+            refresh = RefreshToken.for_user(self.user)
+            self.client.cookies['access_token'] = str(refresh.access_token)
+            res = self.client.get('/accounts/logout/')
+            self.assertEqual(res.status_code, 302)
+            self.assertEqual(res.url, '/accounts/login/')
+
 class LogoutAPITest(TestCase):
       def setUp(self):
             self.client = APIClient()
@@ -254,4 +261,3 @@ class DeleteAccountAPITest(TestCase):
             self.client.force_authenticate(user=None)
             res = self.client.delete(self.url)
             self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
-            
