@@ -218,3 +218,40 @@ class AccountsHTMLViewTest(TestCase):
             res = self.client.get('/accounts/settings/')
             self.assertEqual(res.status_code, 200)
             self.assertTemplateUsed(res, 'accounts/settings.html')
+
+class LogoutAPITest(TestCase):
+      def setUp(self):
+            self.client = APIClient()
+            self.url = '/accounts/api/v1/logout/'
+            self.user = User.objects.create_user(phone_number='09123456789', password='test123')
+
+      def test_logout_clears_cookies(self):
+            refresh = RefreshToken.for_user(self.user)
+            self.client.cookies['access_token'] = str(refresh.access_token)
+            res = self.client.post(self.url)
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+            self.assertEqual(res.cookies['access_token'].value, '')
+            self.assertEqual(res.cookies['refresh_token'].value, '')
+
+      def test_logout_without_auth(self):
+            res = self.client.post(self.url)
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+
+
+class DeleteAccountAPITest(TestCase):
+      def setUp(self):
+            self.client = APIClient()
+            self.url = '/accounts/api/v1/delete-account/'
+            self.user = User.objects.create_user(phone_number='09123456789', password='test123')
+            self.client.force_authenticate(user=self.user)
+
+      def test_delete_account(self):
+            res = self.client.delete(self.url)
+            self.assertEqual(res.status_code, status.HTTP_200_OK)
+            self.assertFalse(User.objects.filter(phone_number='09123456789').exists())
+
+      def test_delete_account_requires_auth(self):
+            self.client.force_authenticate(user=None)
+            res = self.client.delete(self.url)
+            self.assertEqual(res.status_code, status.HTTP_401_UNAUTHORIZED)
+            
